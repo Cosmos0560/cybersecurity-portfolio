@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Otabek Yakubov — SOC Analyst L1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#05080F}
+html{scroll-behavior:smooth}
+a{color:#8EC5FF;text-decoration:none}
+a:hover{color:#C4E0FF}
+a:focus-visible{outline:2px solid #4DA3FF;outline-offset:3px;border-radius:6px}
+::selection{background:#1E4E8C;color:#FFFFFF}
+</style>
+</helmet>
+<div onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position: relative; min-height: 100vh; background: #05080F; color: #E6ECF5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; overflow-x: clip">
+
+<div aria-hidden="true" style="position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; z-index: 0; pointer-events: none">
+<canvas ref="{{ setCanvas }}" style="display: block; width: 100%; height: 100%"></canvas>
+</div>
+
+<div style="position: relative; z-index: 1">
+
+<header style="border-bottom: 1px solid #141E2E; background: rgba(5, 8, 15, 0.72)">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #E6ECF5">
+<span style="display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid #2B4A73; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #8EC5FF">OY</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.02em">yakubov.codes</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 22px; margin-left: auto; font-size: 14px">
+<a href="#approach" style="color: #A3AEC2">Approach</a>
+<a href="#stack" style="color: #A3AEC2">Stack</a>
+<a href="#projects" style="color: #A3AEC2">Projects</a>
+<a href="#certs" style="color: #A3AEC2">Certifications</a>
+<a href="#education" style="color: #A3AEC2">Education</a>
+<a href="#contact" style="color: #A3AEC2">Contact</a>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #1F3A5C; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8EC5FF">
+<span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #4DA3FF"></span>Open to SOC L1 roles
+</span>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8EC5FF">SOC ANALYST L1 · BLUE TEAM · TASHKENT, UTC+5</p>
+<h1 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 76px; line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; color: #F3F6FB">Otabek<br>Yakubov</h1>
+<p style="margin: 0 0 36px; max-width: 540px; font-size: 19px; line-height: 1.65; color: #B4BFD1">Junior SOC analyst in training. I build detection labs, triage alerts in Splunk, Wazuh and Elastic, map what I find to MITRE ATT&amp;CK — and write up every investigation.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px">
+<a href="#projects" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #4DA3FF; color: #04111F; font-weight: 600; font-size: 15px">View projects</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #2B4A73; color: #E6ECF5; font-weight: 500; font-size: 15px">Download CV [LINK]</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #1C2738; color: #A3AEC2; font-weight: 500; font-size: 15px">Contact</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 560px; border-top: 1px solid #1C2738; padding-top: 24px">
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: #F3F6FB">5</div><div style="font-size: 13px; color: #8F9BB0">security tools released on GitHub</div></div>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: #F3F6FB">SEC1</div><div style="font-size: 13px; color: #8F9BB0">TryHackMe certified</div></div>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: #F3F6FB">5.0</div><div style="font-size: 13px; color: #8F9BB0">GPA, Cyber Security at ITPU</div></div>
+</div>
+</div>
+
+<div id="approach" style="flex: 1 1 420px; min-width: 0; border: 1px solid #1C2738; border-radius: 16px; background: rgba(11, 17, 28, 0.82); overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #1C2738; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="color: #E6ECF5">triage.playbook</span>
+<span style="color: #8F9BB0">how I work an alert</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 8px 20px; display: flex; flex-direction: column">
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4DA3FF; padding-top: 2px">01</span>
+<div><div style="font-weight: 600; color: #F3F6FB">Triage</div><div style="font-size: 14px; color: #A3AEC2">Validate the alert, check context, rule out a false positive.</div></div>
+</li>
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4DA3FF; padding-top: 2px">02</span>
+<div><div style="font-weight: 600; color: #F3F6FB">Investigate</div><div style="font-size: 14px; color: #A3AEC2">Pivot on host, user and process; build the timeline.</div></div>
+</li>
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4DA3FF; padding-top: 2px">03</span>
+<div><div style="font-weight: 600; color: #F3F6FB">Enrich &amp; map</div><div style="font-size: 14px; color: #A3AEC2">Check indicators, map behaviour to MITRE ATT&amp;CK.</div></div>
+</li>
+<li style="display: flex; gap: 16px; padding: 14px 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4DA3FF; padding-top: 2px">04</span>
+<div><div style="font-weight: 600; color: #F3F6FB">Report &amp; escalate</div><div style="font-size: 14px; color: #A3AEC2">Write a clear incident report and hand off to L2.</div></div>
+</li>
+</ol>
+<div style="margin: 0 20px 20px; padding: 16px; border-radius: 10px; background: #070C15; border: 1px solid #141E2E; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9">
+<div style="color: #8F9BB0; margin-bottom: 6px"># example detection</div>
+<div><span style="color: #8EC5FF; display: inline-block; width: 64px">rule</span><span style="color: #D5DDEA">Failed logons → success</span></div>
+<div><span style="color: #8EC5FF; display: inline-block; width: 64px">data</span><span style="color: #D5DDEA">EventID 4625 → 4624</span></div>
+<div><span style="color: #8EC5FF; display: inline-block; width: 64px">map</span><span style="color: #D5DDEA">T1110 · Brute Force</span></div>
+<div><span style="color: #8EC5FF; display: inline-block; width: 64px">action</span><span style="color: #F7B955">triage → enrich → escalate</span></div>
+</div>
+</div>
+</section>
+
+<section id="stack" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8EC5FF">01 / DETECTION STACK</p>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #F3F6FB">Tools grouped by the SOC workflow</h2>
+<p style="margin: 0 0 40px; max-width: 640px; color: #A3AEC2">What I use at each step of an investigation — practised in my home lab, TryHackMe, Hack The Box and LetsDefend.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="padding: 24px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.8)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F9BB0; margin-bottom: 6px">STEP 1</div>
+<h3 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #F3F6FB">Monitor &amp; detect</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Splunk (SPL)</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Wazuh</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Elastic</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Suricata</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Sigma rules</span>
+</div>
+</div>
+<div style="padding: 24px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.8)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F9BB0; margin-bottom: 6px">STEP 2</div>
+<h3 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #F3F6FB">Investigate</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Windows Event Logs</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Linux logs</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Wireshark</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">MITRE ATT&amp;CK</span>
+</div>
+</div>
+<div style="padding: 24px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.8)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F9BB0; margin-bottom: 6px">STEP 3</div>
+<h3 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #F3F6FB">Respond &amp; report</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Incident handling</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Incident reports</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Escalation</span>
+</div>
+</div>
+<div style="padding: 24px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.8)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F9BB0; margin-bottom: 6px">STEP 4</div>
+<h3 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; color: #F3F6FB">Automate &amp; test</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Python</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">SQL</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Linux CLI</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Git + CI</span>
+<span style="padding: 5px 10px; border-radius: 6px; background: #0F1A2B; color: #C4D3E8">Atomic Red Team</span>
+</div>
+</div>
+</div>
+<p style="margin: 24px 0 0; font-size: 14px; color: #8F9BB0">Also: Burp Suite, Nmap and the OWASP Top 10 — studied to understand what attackers leave behind in the logs.</p>
+</section>
+
+<section id="projects" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8EC5FF">02 / PROJECTS</p>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #F3F6FB">Built, tested, shipped</h2>
+<p style="margin: 0 0 40px; max-width: 640px; color: #A3AEC2">Open-source defensive tools on GitHub — each one tagged v1.0.0 with CI passing.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border: 1px solid #2B4A73; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500; color: #F3F6FB">soc-home-lab</h3>
+<span style="padding: 3px 10px; border-radius: 999px; border: 1px solid #F5A524; color: #F7B955; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">In progress</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Detection-as-code lab: Atomic Red Team simulations → Sigma rules → Splunk, Elastic and Wazuh detections → incident write-ups.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8F9BB0"><span>Sigma</span><span>·</span><span>Splunk</span><span>·</span><span>Elastic</span><span>·</span><span>Wazuh</span><span>·</span><span>ATT&amp;CK</span></div>
+<span style="margin-top: auto; font-size: 14px; color: #8F9BB0">Repository goes public on release</span>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500; color: #F3F6FB">mini-siem</h3>
+<span style="padding: 3px 10px; border-radius: 999px; border: 1px solid #2B4A73; color: #8EC5FF; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">v1.0.0</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">A lightweight SIEM that ingests logs, normalises events and raises alerts from detection rules.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8F9BB0"><span>Python</span><span>·</span><span>Log parsing</span><span>·</span><span>Alerting</span></div>
+<a href="https://github.com/Cosmos0560/mini-siem" target="_blank" rel="noopener noreferrer" style="margin-top: auto; font-size: 14px">github.com/Cosmos0560/mini-siem ↗</a>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500; color: #F3F6FB">soc-log-analyzer</h3>
+<span style="padding: 3px 10px; border-radius: 999px; border: 1px solid #2B4A73; color: #8EC5FF; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">Released</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Parses authentication and system logs to surface suspicious activity such as brute-force attempts.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8F9BB0"><span>Python</span><span>·</span><span>Log analysis</span><span>·</span><span>Detection</span></div>
+<a href="https://github.com/Cosmos0560/soc-log-analyzer" target="_blank" rel="noopener noreferrer" style="margin-top: auto; font-size: 14px">github.com/Cosmos0560/soc-log-analyzer ↗</a>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500; color: #F3F6FB">file-integrity-monitor</h3>
+<span style="padding: 3px 10px; border-radius: 999px; border: 1px solid #2B4A73; color: #8EC5FF; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">v1.0.0</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Baselines watched files with hashes and alerts on unauthorised changes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8F9BB0"><span>Python</span><span>·</span><span>Hashing</span><span>·</span><span>FIM</span></div>
+<a href="https://github.com/Cosmos0560/file-integrity-monitor" target="_blank" rel="noopener noreferrer" style="margin-top: auto; font-size: 14px">github.com/Cosmos0560/file-integrity-monitor ↗</a>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500; color: #F3F6FB">secret-scanner</h3>
+<span style="padding: 3px 10px; border-radius: 999px; border: 1px solid #2B4A73; color: #8EC5FF; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">v1.0.0</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Finds leaked credentials and API keys in source code before they reach a public repository.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8F9BB0"><span>Python</span><span>·</span><span>Regex</span><span>·</span><span>Secrets</span></div>
+<a href="https://github.com/Cosmos0560/secret-scanner" target="_blank" rel="noopener noreferrer" style="margin-top: auto; font-size: 14px">github.com/Cosmos0560/secret-scanner ↗</a>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500; color: #F3F6FB">network-scanner</h3>
+<span style="padding: 3px 10px; border-radius: 999px; border: 1px solid #2B4A73; color: #8EC5FF; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">v1.0.0</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Host discovery and port scanning for asset visibility on networks you own.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8F9BB0"><span>Python</span><span>·</span><span>Networking</span><span>·</span><span>Recon</span></div>
+<a href="https://github.com/Cosmos0560/network-scanner" target="_blank" rel="noopener noreferrer" style="margin-top: auto; font-size: 14px">github.com/Cosmos0560/network-scanner ↗</a>
+</article>
+</div>
+</section>
+
+<section id="certs" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8EC5FF">03 / CERTIFICATIONS &amp; TRAINING</p>
+<h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #F3F6FB">Verified, and in progress</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+
+<div style="padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<h3 style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; font-weight: 500; color: #8EC5FF">EARNED</h3>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<div><div style="font-weight: 600; color: #F3F6FB">Cyber Security 101 (SEC1)</div><div style="font-size: 14px; color: #8F9BB0">TryHackMe</div></div>
+<a href="#" style="font-size: 14px; white-space: nowrap">Verify [LINK] ↗</a>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<div><div style="font-weight: 600; color: #F3F6FB">[NEW CERTIFICATE]</div><div style="font-size: 14px; color: #8F9BB0">[ISSUER · DATE]</div></div>
+<a href="#" style="font-size: 14px; white-space: nowrap">Verify [LINK] ↗</a>
+</div>
+<div style="padding: 14px 0 0; font-size: 14px; color: #8F9BB0">Earlier coursework: Python Fundamentals (Mohirdev) · Programming Foundations: Databases (LinkedIn Learning) · Terminal Fundamentals (Coddy)</div>
+</div>
+</div>
+
+<div style="padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<h3 style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; font-weight: 500; color: #F7B955">IN PROGRESS</h3>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<div><div style="font-weight: 600; color: #F3F6FB">SOC Level 1 path</div><div style="font-size: 14px; color: #8F9BB0">TryHackMe</div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F7B955; white-space: nowrap">Final modules</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #141E2E">
+<div><div style="font-weight: 600; color: #F3F6FB">Google Cybersecurity Certificate</div><div style="font-size: 14px; color: #8F9BB0">Google · Coursera</div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F7B955; white-space: nowrap">Course 1 done</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0">
+<div><div style="font-weight: 600; color: #F3F6FB">SOC Analyst path (CDSA prep)</div><div style="font-size: 14px; color: #8F9BB0">Hack The Box Academy</div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F7B955; white-space: nowrap">Started Nov 2026</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 16px; padding: 22px 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; color: #8EC5FF">COMPETITIONS</span>
+<span style="color: #D5DDEA">CyberHack CTF 2026 <span style="color: #8F9BB0">— New Uzbekistan University</span></span>
+<span style="color: #D5DDEA">CyberKent Hacker CTF</span>
+</div>
+</section>
+
+<section id="education" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8EC5FF">04 / EDUCATION</p>
+<h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #F3F6FB">Where I study</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<div style="padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8F9BB0; margin-bottom: 10px">2025 — present</div>
+<h3 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #F3F6FB">Bachelor's, Cyber Security — AI Security</h3>
+<div style="color: #8EC5FF; margin-bottom: 10px">IT Park University (ITPU), Tashkent</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Second year · GPA 5.0 / 5.0</p>
+</div>
+<div style="padding: 26px; border: 1px solid #1C2738; border-radius: 14px; background: rgba(11, 17, 28, 0.85)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8F9BB0; margin-bottom: 10px">[START] — present</div>
+<h3 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #F3F6FB">Cybersecurity course</h3>
+<div style="color: #8EC5FF; margin-bottom: 10px">Ustudy IT Academy, Tashkent</div>
+<p style="margin: 0; font-size: 15px; color: #A3AEC2">Lab work and certificates posted to my Telegram portfolio channel.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px; border: 1px solid #2B4A73; border-radius: 20px; background: rgba(9, 15, 26, 0.88)">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #8EC5FF">05 / CONTACT</p>
+<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #F3F6FB">Need another pair of eyes on the alert queue?</h2>
+<p style="margin: 0; color: #A3AEC2">Open to SOC L1, junior analyst and internship roles in Tashkent or remote. I reply within a day.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column">
+<a href="mailto:yakubov99it@gmail.com" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1C2738"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F9BB0">Email</span><span>yakubov99it@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/otabek-yakubov-a68007197" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1C2738"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F9BB0">LinkedIn</span><span>otabek-yakubov ↗</span></a>
+<a href="https://github.com/Cosmos0560" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1C2738"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F9BB0">GitHub</span><span>Cosmos0560 ↗</span></a>
+<a href="https://tryhackme.com/p/cosmosspace59" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1C2738"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F9BB0">TryHackMe</span><span>cosmosspace59 ↗</span></a>
+<a href="#" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1C2738"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F9BB0">Hack The Box</span><span>[PROFILE LINK] ↗</span></a>
+<a href="#" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F9BB0">Telegram</span><span>[CHANNEL LINK] ↗</span></a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #141E2E">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8F9BB0">
+<span>© 2026 Otabek Yakubov</span>
+<span style="font-family: 'JetBrains Mono', monospace">triage · investigate · report</span>
+</div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"smokeColor":{"editor":"color","default":"#3B8CFF","options":["#3B8CFF","#22B8FF","#6C7CFF"],"section":"Smoke"},"smokeIntensity":{"editor":"range","default":1,"min":0.3,"max":2,"step":0.1,"section":"Smoke"},"$preview":{"width":1440,"height":4100}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.cv = null;
+    this.sim = null;
+    this.raf = 0;
+    this.lp = null;
+    this.queue = [];
+    this.idle = 0;
+    this.setCanvas = (el) => { this.cv = el; };
+    this.onMove = (e) => this.handleMove(e);
+    this.onLeave = () => { this.lp = null; };
+    this.tick = (t) => this.frame(t);
+  }
+
+  componentDidMount() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (this.cv) this.sim = this.initSim(this.cv);
+      if (this.sim) {
+        this.last = performance.now();
+        this.raf = requestAnimationFrame(this.tick);
+      }
+    } catch (err) {
+      this.sim = null;
+    }
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    this.sim = null;
+  }
+
+  hexToRgb(h) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(h || ''));
+    const n = parseInt(m ? m[1] : '3B8CFF', 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  handleMove(e) {
+    if (!this.sim || !this.cv) return;
+    const r = this.cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const x = (e.clientX - r.left) / r.width;
+    const y = 1 - (e.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) { this.lp = null; return; }
+    if (this.lp) {
+      const dx = x - this.lp.x, dy = y - this.lp.y;
+      if (dx !== 0 || dy !== 0) this.queue.push([x, y, dx, dy]);
+    }
+    this.lp = { x: x, y: y };
+  }
+
+  frame(t) {
+    const s = this.sim;
+    if (!s) return;
+    const dt = Math.min(Math.max((t - this.last) / 1000, 0), 1 / 60);
+    this.last = t;
+    s.resizeIfNeeded();
+    const q = this.queue.slice(-16);
+    this.queue.length = 0;
+    if (q.length) this.idle = 0; else this.idle++;
+    if (this.idle < 360) {
+      const base = this.hexToRgb(this.props.smokeColor ?? '#3B8CFF');
+      const k = (this.props.smokeIntensity ?? 1) * 0.2;
+      for (let i = 0; i < q.length; i++) {
+        const p = q[i];
+        const j = 0.7 + Math.random() * 0.6;
+        s.splat(p[0], p[1], p[2] * s.velW * 30, p[3] * s.velH * 30, [base[0] * k * j, base[1] * k * j, base[2] * k * j]);
+      }
+      s.step(dt || 1 / 60);
+      s.render();
+    }
+    this.raf = requestAnimationFrame(this.tick);
+  }
+
+  initSim(canvas) {
+    const attrs = { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false };
+    let gl = canvas.getContext('webgl2', attrs);
+    const isGL2 = !!gl;
+    if (!gl) gl = canvas.getContext('webgl', attrs) || canvas.getContext('experimental-webgl', attrs);
+    if (!gl) return null;
+
+    let internal, type, filter;
+    if (isGL2) {
+      if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null;
+      internal = gl.RGBA16F;
+      type = gl.HALF_FLOAT;
+      filter = gl.LINEAR;
+    } else {
+      const hf = gl.getExtension('OES_texture_half_float');
+      if (!hf) return null;
+      gl.getExtension('EXT_color_buffer_half_float');
+      internal = gl.RGBA;
+      type = hf.HALF_FLOAT_OES;
+      filter = gl.getExtension('OES_texture_half_float_linear') ? gl.LINEAR : gl.NEAREST;
+    }
+    const maxTex = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 4096);
+
+    const VS = 'precision highp float; attribute vec2 aPosition; varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB; uniform vec2 texelSize;' +
+      'void main(){ vUv = aPosition * 0.5 + 0.5; vL = vUv - vec2(texelSize.x, 0.0); vR = vUv + vec2(texelSize.x, 0.0); vT = vUv + vec2(0.0, texelSize.y); vB = vUv - vec2(0.0, texelSize.y); gl_Position = vec4(aPosition, 0.0, 1.0); }';
+    const H = 'precision highp float; precision highp sampler2D; varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;\n';
+    const FS = {
+      clear: H + 'uniform sampler2D uTexture; uniform float value; void main(){ gl_FragColor = value * texture2D(uTexture, vUv); }',
+      splat: H + 'uniform sampler2D uTarget; uniform float aspectRatio; uniform vec3 color; uniform vec2 point; uniform float radius;' +
+        'void main(){ vec2 p = vUv - point; p.x *= aspectRatio; vec3 s = exp(-dot(p, p) / radius) * color; vec3 b = texture2D(uTarget, vUv).xyz; gl_FragColor = vec4(b + s, 1.0); }',
+      advect: H + 'uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 texelSize; uniform float dt; uniform float dissipation;' +
+        'void main(){ vec2 c = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize; vec4 r = texture2D(uSource, c); gl_FragColor = r / (1.0 + dissipation * dt); }',
+      divergence: H + 'uniform sampler2D uVelocity;' +
+        'void main(){ float L = texture2D(uVelocity, vL).x; float R = texture2D(uVelocity, vR).x; float T = texture2D(uVelocity, vT).y; float B = texture2D(uVelocity, vB).y; vec2 C = texture2D(uVelocity, vUv).xy;' +
+        'if (vL.x < 0.0) L = -C.x; if (vR.x > 1.0) R = -C.x; if (vT.y > 1.0) T = -C.y; if (vB.y < 0.0) B = -C.y; gl_FragColor = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0); }',
+      curl: H + 'uniform sampler2D uVelocity;' +
+        'void main(){ float L = texture2D(uVelocity, vL).y; float R = texture2D(uVelocity, vR).y; float T = texture2D(uVelocity, vT).x; float B = texture2D(uVelocity, vB).x; gl_FragColor = vec4(0.5 * (R - L - T + B), 0.0, 0.0, 1.0); }',
+      vorticity: H + 'uniform sampler2D uVelocity; uniform sampler2D uCurl; uniform float curl; uniform float dt;' +
+        'void main(){ float L = texture2D(uCurl, vL).x; float R = texture2D(uCurl, vR).x; float T = texture2D(uCurl, vT).x; float B = texture2D(uCurl, vB).x; float C = texture2D(uCurl, vUv).x;' +
+        'vec2 f = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L)); f /= length(f) + 0.0001; f *= curl * C; f.y *= -1.0;' +
+        'vec2 v = texture2D(uVelocity, vUv).xy + f * dt; v = clamp(v, -1000.0, 1000.0); gl_FragColor = vec4(v, 0.0, 1.0); }',
+      pressure: H + 'uniform sampler2D uPressure; uniform sampler2D uDivergence;' +
+        'void main(){ float L = texture2D(uPressure, vL).x; float R = texture2D(uPressure, vR).x; float T = texture2D(uPressure, vT).x; float B = texture2D(uPressure, vB).x; float d = texture2D(uDivergence, vUv).x; gl_FragColor = vec4((L + R + B + T - d) * 0.25, 0.0, 0.0, 1.0); }',
+      gradient: H + 'uniform sampler2D uPressure; uniform sampler2D uVelocity;' +
+        'void main(){ float L = texture2D(uPressure, vL).x; float R = texture2D(uPressure, vR).x; float T = texture2D(uPressure, vT).x; float B = texture2D(uPressure, vB).x; vec2 v = texture2D(uVelocity, vUv).xy - vec2(R - L, T - B); gl_FragColor = vec4(v, 0.0, 1.0); }',
+      display: H + 'uniform sampler2D uTexture;' +
+        'void main(){ vec3 c = min(texture2D(uTexture, vUv).rgb, vec3(1.0)); float a = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c, a); }'
+    };
+
+    const compile = (kind, src) => {
+      const sh = gl.createShader(kind);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    };
+    const vs = compile(gl.VERTEX_SHADER, VS);
+    const program = (src) => {
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, compile(gl.FRAGMENT_SHADER, src));
+      gl.bindAttribLocation(p, 0, 'aPosition');
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      const u = {};
+      const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < n; i++) {
+        const name = gl.getActiveUniform(p, i).name;
+        u[name] = gl.getUniformLocation(p, name);
+      }
+      return { u: u, use: () => gl.useProgram(p) };
+    };
+    const P = {};
+    Object.keys(FS).forEach((k) => { P[k] = program(FS[k]); });
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
+
+    const blit = (target) => {
+      if (target) { gl.viewport(0, 0, target.w, target.h); gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo); }
+      else { gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+      gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+    };
+
+    const fbo = (w, h) => {
+      gl.activeTexture(gl.TEXTURE0);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, type, null);
+      const fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('fbo');
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      return {
+        fbo: fb, w: w, h: h,
+        attach: (id) => { gl.activeTexture(gl.TEXTURE0 + id); gl.bindTexture(gl.TEXTURE_2D, tex); return id; }
+      };
+    };
+    const dbl = (w, h) => {
+      let a = fbo(w, h), b = fbo(w, h);
+      return { w: w, h: h, read: () => a, write: () => b, swap: () => { const t = a; a = b; b = t; } };
+    };
+
+    const getRes = (res) => {
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+      let a = w / h;
+      const tall = a < 1;
+      if (tall) a = 1 / a;
+      const mx = Math.min(Math.round(res * a), maxTex);
+      return tall ? { w: res, h: mx } : { w: mx, h: res };
+    };
+
+    const sizeCanvas = () => {
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      let w = Math.max(1, Math.round(cw * dpr)), h = Math.max(1, Math.round(ch * dpr));
+      const sc = Math.min(1, maxTex / Math.max(w, h));
+      w = Math.max(1, Math.floor(w * sc));
+      h = Math.max(1, Math.floor(h * sc));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
+      return false;
+    };
+
+    const CFG = { curl: 22, pressure: 0.8, iterations: 20, velDiss: 0.25, dyeDiss: 1.15, radiusPx: 64 };
+    let velocity, pressure, divergence, curlT, dye;
+
+    const api = {
+      velW: 1, velH: 1,
+      resizeIfNeeded: () => { if (sizeCanvas()) init(); },
+      splat: (x, y, vx, vy, col) => {
+        const ch = Math.max(canvas.clientHeight, 1);
+        const rad = Math.pow(CFG.radiusPx / ch, 2);
+        P.splat.use();
+        gl.uniform1f(P.splat.u.aspectRatio, canvas.width / canvas.height);
+        gl.uniform2f(P.splat.u.point, x, y);
+        gl.uniform1f(P.splat.u.radius, rad);
+        gl.uniform1i(P.splat.u.uTarget, velocity.read().attach(0));
+        gl.uniform3f(P.splat.u.color, vx, vy, 0);
+        blit(velocity.write()); velocity.swap();
+        gl.uniform1i(P.splat.u.uTarget, dye.read().attach(0));
+        gl.uniform3f(P.splat.u.color, col[0], col[1], col[2]);
+        blit(dye.write()); dye.swap();
+      },
+      step: (dt) => {
+        gl.disable(gl.BLEND);
+        const tx = 1 / velocity.w, ty = 1 / velocity.h;
+
+        P.curl.use();
+        gl.uniform2f(P.curl.u.texelSize, tx, ty);
+        gl.uniform1i(P.curl.u.uVelocity, velocity.read().attach(0));
+        blit(curlT);
+
+        P.vorticity.use();
+        gl.uniform2f(P.vorticity.u.texelSize, tx, ty);
+        gl.uniform1i(P.vorticity.u.uVelocity, velocity.read().attach(0));
+        gl.uniform1i(P.vorticity.u.uCurl, curlT.attach(1));
+        gl.uniform1f(P.vorticity.u.curl, CFG.curl);
+        gl.uniform1f(P.vorticity.u.dt, dt);
+        blit(velocity.write()); velocity.swap();
+
+        P.divergence.use();
+        gl.uniform2f(P.divergence.u.texelSize, tx, ty);
+        gl.uniform1i(P.divergence.u.uVelocity, velocity.read().attach(0));
+        blit(divergence);
+
+        P.clear.use();
+        gl.uniform1i(P.clear.u.uTexture, pressure.read().attach(0));
+        gl.uniform1f(P.clear.u.value, CFG.pressure);
+        blit(pressure.write()); pressure.swap();
+
+        P.pressure.use();
+        gl.uniform2f(P.pressure.u.texelSize, tx, ty);
+        gl.uniform1i(P.pressure.u.uDivergence, divergence.attach(0));
+        for (let i = 0; i < CFG.iterations; i++) {
+          gl.uniform1i(P.pressure.u.uPressure, pressure.read().attach(1));
+          blit(pressure.write()); pressure.swap();
+        }
+
+        P.gradient.use();
+        gl.uniform2f(P.gradient.u.texelSize, tx, ty);
+        gl.uniform1i(P.gradient.u.uPressure, pressure.read().attach(0));
+        gl.uniform1i(P.gradient.u.uVelocity, velocity.read().attach(1));
+        blit(velocity.write()); velocity.swap();
+
+        P.advect.use();
+        gl.uniform2f(P.advect.u.texelSize, tx, ty);
+        gl.uniform1f(P.advect.u.dt, dt);
+        const vId = velocity.read().attach(0);
+        gl.uniform1i(P.advect.u.uVelocity, vId);
+        gl.uniform1i(P.advect.u.uSource, vId);
+        gl.uniform1f(P.advect.u.dissipation, CFG.velDiss);
+        blit(velocity.write()); velocity.swap();
+
+        gl.uniform1i(P.advect.u.uVelocity, velocity.read().attach(0));
+        gl.uniform1i(P.advect.u.uSource, dye.read().attach(1));
+        gl.uniform1f(P.advect.u.dissipation, CFG.dyeDiss);
+        blit(dye.write()); dye.swap();
+      },
+      render: () => {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        P.display.use();
+        gl.uniform1i(P.display.u.uTexture, dye.read().attach(0));
+        blit(null);
+      }
+    };
+
+    const init = () => {
+      const sr = getRes(128), dr = getRes(640);
+      velocity = dbl(sr.w, sr.h);
+      pressure = dbl(sr.w, sr.h);
+      divergence = fbo(sr.w, sr.h);
+      curlT = fbo(sr.w, sr.h);
+      dye = dbl(dr.w, dr.h);
+      api.velW = sr.w;
+      api.velH = sr.h;
+    };
+
+    sizeCanvas();
+    init();
+    return api;
+  }
+
+  renderVals() {
+    return { setCanvas: this.setCanvas, onMove: this.onMove, onLeave: this.onLeave };
+  }
+}
+</script>
+</body>
+</html>

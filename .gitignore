@@ -1,0 +1,21 @@
+# graphify output (local knowledge graph, never committed)
+graphify-out/
+
+# dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs and local reports
+*.log
+lh-*.json
+lh-*.html
+.lighthouseci/
+
+# secrets and local settings
+.env*
+.netlify/
+.claude/settings.local.json

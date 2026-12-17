@@ -1,0 +1,4 @@
+# Only site/ is published. Nothing else in this repo is deployed.
+# There is no build command on purpose: the files in site/ are ready to serve.
+[build]
+  publish = "site"
