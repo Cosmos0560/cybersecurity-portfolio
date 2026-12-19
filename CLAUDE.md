@@ -1,6 +1,6 @@
 # CLAUDE.md: yakubov.codes
 
-Read this file and PLAN.md before doing anything. Evidence behind the facts is in docs/AUDIT.md.
+Read this file and PLAN.md before doing anything. Evidence behind the facts is in docs/AUDIT.md and docs/FACTS-CHECK.md.
 
 ## 1. Purpose
 SOC Analyst L1 portfolio for recruiters. Owner: Otabek Yakubov.
@@ -10,7 +10,8 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 
 ## 3. Hard rules
 - The owner does all git, GitHub, Netlify and Name.com actions. Give exact bash commands and click paths. Say "verify the label in the current UI" where unsure.
-- Never invent facts. Missing or contradictory fact → ask.
+- Never touch `main`. Never commit, push, or click anything in GitHub or Netlify.
+- Never invent facts. Missing or contradictory fact → `TODO(owner): …` value + a question to the owner.
 - Never print, log or copy a secret. Write `<redacted>` with file:line.
 - One phase per session, then stop for approval.
 
@@ -18,9 +19,10 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - **Domain:** yakubov.codes at Name.com, with Name.com nameservers. Paid until 2027-06-08, auto-renew OFF, renewal $94.99/yr. Decide on renewing or a cheaper domain before May 2027.
 - **DNS:** A @ → 75.2.60.5. CNAME www → cs-portfoliosite.netlify.app. Netlify's unused DNS zone is harmless.
 - **HTTPS:** Netlify (Let's Encrypt) covers yakubov.codes and www.yakubov.codes, auto-renews before 2027-03-17. www → apex 301 works.
-- **Netlify:** free plan, project cs-portfoliosite, team CosmosRed. Fallback URL https://cs-portfoliosite.netlify.app.
-- **Source repo:** currently YaKuBoVO/cybersecurity-portfolio (main). Target: Cosmos0560/cybersecurity-portfolio (public, empty, fresh history). The old repo then goes private.
-- **Credits:** on credit-based plans a production deploy costs 15 of 300 monthly credits, and zero credits pauses the site. Branch deploys are free. Keep pushes to main rare.
+- **Netlify:** Free **legacy** plan, project cs-portfoliosite, owner team "Student-Accaunt" (Netlify login oyakubov526@gmail.com). Production branch `main`, build command empty, publish directory `site`. Fallback URL https://cs-portfoliosite.netlify.app.
+- **Branch deploys:** `redesign` only, preview https://redesign--cs-portfoliosite.netlify.app. The owner never clicks "Publish deploy" on a branch deploy.
+- **Plan costs:** the legacy Free plan has no credit costs. Still keep pushes to `main` rare.
+- **Source repo:** Cosmos0560/cybersecurity-portfolio (public). Phase 1 left `main` at f0aa6dd, one clean commit. The old YaKuBoVO/cybersecurity-portfolio is **private**.
 - DigitalOcean is unused. Ignore it.
 - **Git identity (local config only):** user.name "Otabek Yakubov", user.email "294788703+Cosmos0560@users.noreply.github.com". Cosmos0560 blocks pushes that expose a private email.
 
@@ -32,16 +34,16 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 
 ### i18n
 - English at `/` (default), Russian at `/ru/`, Uzbek at `/uz/`. Separate static pages, each with its own `<html lang>`, title, description and OG tags, plus hreflang alternates, x-default and a language switcher.
-- One template + `locales/en.json`, `ru.json`, `uz.json` + `scripts/build.mjs` (Node, zero dependencies). The owner runs it locally and the generated HTML is committed.
-- **Never edit generated HTML by hand.** Edit the template or locales, then rebuild.
+- One template + `locales/en.json`, `ru.json`, `uz.json` + `data/*.json` + `scripts/build.mjs` (Node ≥ 18, zero dependencies). The owner runs it locally and the generated HTML is committed. How-to: README.md and docs/ADDING-CONTENT.md.
+- **Never edit generated HTML by hand.** Edit the template, locales or data, then rebuild.
 - RU and UZ texts are drafts the owner reviews. Never add facts in translation. Uzbek uses Latin script.
 
 ## 6. Design direction (approved: docs/design-reference/Main.dc.html)
 - The reference is a NON-RUNNABLE design-canvas file. Ignore `<x-dc>`, `<helmet>`, `{{ }}` holes and the DCLogic wrapper. Port layout, spacing, colours, typography and the WebGL simulation to clean vanilla code. Its **text** is outdated: section 7 below wins.
 - **Colours:** bg #05080F, surface rgba(11,17,28,.82), border #1C2738, text #E6ECF5, secondary #A3AEC2, muted #8F9BB0, accent #4DA3FF (button text #04111F), accent-light #8EC5FF, "in progress" amber #F5A524 / #F7B955. Form field borders need 3:1, so use about #4F6C94.
-- **Fonts:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels, code). Space Grotesk has no Cyrillic, so Russian headings use Inter.
+- **Fonts:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels, code). **Decided:** Space Grotesk is used only for Latin headings (EN, UZ). Russian (Cyrillic) headings use Inter.
 - Numbered mono section labels ("01 / DETECTION STACK"). Brand is the "OY" monogram. No personal photo anywhere.
-- **Never:** gradient washes, emoji icons, glitch/typewriter/fake hacking animations, skill bars, "coming soon" placeholders, custom cursor.
+- **Never:** gradient washes, emoji icons, glitch/typewriter/fake hacking animations, skill bars, "coming soon" placeholders, custom cursor, percentages/XP/rank/streaks.
 - **Smoke:** blue WebGL fluid that appears ONLY while the cursor moves and fades within about 1–2 s. Behind content, `pointer-events: none`.
   - Lazy-init after load/idle. Pause when the tab is hidden and when idle.
   - Disabled on touch/coarse pointers and prefers-reduced-motion.
@@ -50,35 +52,40 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - Subtle SOC touches are OK, e.g. the `triage.playbook` card. Any sample detection is labelled "example".
 - **Must add:** a full "Get In Touch" section with contact links on the left and a working form on the right (Name, Email, Subject, Message, Send).
 
-## 7. Content: the ONLY allowed facts
-Translate for RU/UZ. Never extend.
+## 7. Content: the source of truth (updated 2026-12-19)
+**Golden rule:** the site shows ONLY things that are ready and public, plus exactly one in-progress project (soc-home-lab). Everything else is added later, one by one, when the owner says so. Never invent. A missing fact becomes `TODO(owner): …` plus a question to the owner. Translate for RU/UZ, never extend.
 
-**Hero.** Otabek Yakubov — SOC Analyst L1 (entry level) | TryHackMe SAL1 certified (985/1000) | Open to work: SOC L1 / SOC internship, Tashkent. Buttons: View projects, Download CV, Contact.
+**Audience and order.** An SOC L1 recruiter must see projects, certifications and the CTF within the first screens. Page order: Hero → Projects → Certifications → CTF → Skills → About → Education → Languages → Get In Touch → Footer.
 
-**About.** Cyber Security student at IT Park University (GPA 5.0/5.0). Hands-on SIEM alert triage (Splunk SPL, Elastic KQL, Wazuh), true/false positive analysis, escalation and incident documentation in my home SOC lab and TryHackMe SOC Simulator.
+**Hero.** Otabek Yakubov — SOC Analyst L1 (entry level) · TryHackMe SAL1 certified · Open to SOC / Blue Team junior roles, Tashkent. Show "985/1000" only if a TryHackMe or Credly source confirms the score; otherwise leave it out and keep it as a TODO (status: docs/FACTS-CHECK.md). Buttons: View projects, Download CV, Contact.
+
+**GitHub inventory** (Cosmos0560, as of 2026-12-19).
+- Public: cybersecurity-portfolio, soc-log-analyzer, web-security-lab, ai-security-assistant, secret-scanner, file-integrity-monitor, network-scanner, mini-siem, telegram-portfolio-bot, intern_ai_assistant.
+- Private: soc-home-lab, wazuh-soc-detection-lab. home-soc-lab was deleted.
+
+**Projects.** Card text comes from each repo's README + GitHub API (verified in docs/FACTS-CHECK.md), never from numbers in a prompt alone. Data lives in `data/projects.json`.
+- Featured, in this order:
+  1. mini-siem — v1.0.0 (2026-10-06). Detection rules mapped to MITRE ATT&CK (exact count: README, see FACTS-CHECK).
+  2. soc-log-analyzer — v1.0.0, CI and CodeQL (status checked through the API). Detection rules incl. cross-source correlation (exact count: README).
+  3. ai-security-assistant — v1.1.0 (2026-11-26). CLI that triages SOC alerts with an LLM, hardened against (indirect) prompt injection. Pipeline: sanitize → detector → LLM → validator (fail closed). Mock provider, optional Anthropic Claude Haiku and local Ollama (qwen3:8b), named exactly as the README does. Attack success: qwen3:8b 17/60 → 3/60, Haiku 8/60 → 0/60. 2759 tests, 100% coverage, CI Python 3.11–3.14. Describe ONLY v1.1.0, never a later version.
+  4. web-security-lab — v1.0.0 (2026-11-28). Blue-team write-ups for 6 vulnerability classes (SQLi, XSS, brute force, IDOR, path traversal, command injection), Python detectors and Sigma rules, 0 runtime dependencies, 1987 tests, 98.10% branch coverage.
+- More projects: 5. file-integrity-monitor — v1.0.0 (2026-10-12). 6. secret-scanner — v1.0.0 (2026-11-11). 7. network-scanner — v1.0.0 (2026-10-08).
+- **The ONE in-progress card: soc-home-lab.** The repo is PRIVATE → `repoUrl: null`, no link, no "View on GitHub", only an "In progress" badge. Text (EN): "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups." Tags: Sigma, Splunk, Elastic, Wazuh, Sysmon, MITRE ATT&CK, Atomic Red Team. Never show hostnames, IPs, versions, screenshots, technique counts or release dates for it.
+- **NEVER on the site** (not in data, HTML, links or text): cybersec-toolkit, ctf-writeups, web-security-lab v1.1, any ai-security-assistant version after v1.1.0, home-soc-lab (deleted), wazuh-soc-detection-lab (private), telegram-portfolio-bot, intern_ai_assistant, any private repo link, internal hostnames/IPs/paths, lab screenshots.
+- Never show a placeholder card, and never claim a release or passing CI without checking.
+
+**Certifications.** Data lives in `data/certifications.json`.
+- Earned: TryHackMe SAL1 (Credly confirms issue date 2026-12-08; score 985/1000 only if a source confirms it). TryHackMe Cyber Security 101 (SEC1): date and link only if TryHackMe or Credly confirms them (the owner said Oct 2026).
+  Credly profile: https://www.credly.com/users/otabek-yakubov-soc
+  SAL1 certificate PDF: https://assets.tryhackme.com/certification-certificate/6b17ddf17b45d31b62a47084.pdf
+- Currently learning (separate block, NO percentages/XP/rank/streaks): HTB Academy — SOC Analyst path (toward CDSA). Google Cybersecurity Professional Certificate (Coursera) — 4 courses completed, 5th in progress (no total, no percentage). TryHackMe — AI Security path (toward AI1). Never call CDSA or AI1 "earned".
+- The old beginner courses are removed. Do not include them anywhere.
+
+**CTF** (one card, `data/ctf.json`). CyberKent 4.0 Red Team Qualifier — 2026-09-22, 10:00–18:00 (Tashkent time). Team ONE/\SHOT, 5 members. Role: captain, steganography/forensics. Result: 19th of 230 teams. 8 challenges (6 fully solved, 2 partially), mainly steganography, artifact/forensics and file analysis. Framed for SOC L1: forensics, artifact analysis, teamwork, working under time pressure. Never: estimated score, teammates' nicknames, unsolved challenges. CyberHack CTF is NOT on the site until the owner gives details.
 
 **Education.**
 - IT Park University (ITPU), Tashkent — Bachelor's in Cyber Security (AI & Cloud Security), 2025–2029 (expected), 2nd year, GPA 5.0/5.0.
 - Ustudy IT Academy (training centre opened by Uzinfocom) — Defensive & Offensive Security: Blue Team & SOC, Windows Server & Active Directory (Kerberos, NTLM), Linux/Windows privilege escalation, web pentest. 2025–2027.
-
-**Certifications** (SAL1 first).
-- TryHackMe SAL1 — Dec 2026 — 985/1000 (pass 750), first attempt, 80 questions + 2 SOC Simulator scenarios.
-  Credly: https://www.credly.com/users/otabek-yakubov-soc
-  Certificate: https://assets.tryhackme.com/certification-certificate/6b17ddf17b45d31b62a47084.pdf
-- TryHackMe SOC Level 1 path — 100%, Dec 2026.
-- TryHackMe Cyber Security 101 (SEC1) — Oct 2026.
-- Google Cybersecurity Professional Certificate (Coursera) — 4 courses done: Foundations of Cybersecurity; Play It Safe; Connect and Protect: Networks and Network Security; Tools of the Trade: Linux and SQL (97.5%).
-- In progress: full Google certificate, HTB Academy SOC Analyst path (CDSA), TryHackMe SOC Level 2.
-- Small collapsed "Other courses" list: Python basics (Mohirdev), Programming Foundations: Databases (LinkedIn Learning), Terminal Fundamentals (Coddy). Ask before deleting.
-
-**Projects** (github.com/Cosmos0560, descriptions from the GitHub API).
-- Flagship: ai-security-assistant, mini-siem, web-security-lab, home-soc-lab (**PENDING:** it is nearly empty. See PLAN.md, question 2).
-- Smaller: soc-log-analyzer, network-scanner, file-integrity-monitor, secret-scanner, telegram-portfolio-bot.
-- Never show a placeholder card, and never claim a release or passing CI without checking.
-
-**CTF.**
-- CyberKent 4.0 (Red Team) — captain of the 5-person Ustudy IT Academy team, solved 25+ challenges incl. steganography and digital forensics.
-- CyberHack CTF — web, crypto, OSINT, reverse engineering, forensics.
 
 **Skills** (grouped, no bars).
 - SIEM: Splunk, Elastic, Wazuh
@@ -90,13 +97,14 @@ Translate for RU/UZ. Never extend.
 
 **Languages.** Uzbek native, Russian B1, English B2. Never mention IELTS.
 
-**Contacts.** yakubov99it@gmail.com · Telegram @YaKuBoV06_99 · LinkedIn https://www.linkedin.com/in/otabek-yakubov-a68007197 · GitHub https://github.com/Cosmos0560 · Credly. No phone number.
-Pending from owner: TryHackMe profile, HTB profile and Telegram channel links.
+**About.** Facts: Cyber Security student at IT Park University (GPA 5.0/5.0). Hands-on SIEM alert triage (Splunk SPL, Elastic KQL, Wazuh), true/false positive analysis, escalation and incident documentation in my home SOC lab and the TryHackMe SOC Simulator. Style: short and fact-based, like the owner's HTB bio, ending with "Open to SOC / Blue Team junior roles."
 
-**CV.** /cv/Yakubov_Otabek_SOC_Analyst_L1_EN.pdf, _RU.pdf, _UZ.pdf. The owner adds the files. Each language page highlights its own CV first.
+**Links.** GitHub https://github.com/Cosmos0560 · LinkedIn https://www.linkedin.com/in/otabek-yakubov-a68007197 (no utm params) · Portfolio https://yakubov.codes · TryHackMe https://tryhackme.com/p/SOCAnalystL2 · Hack The Box (@SOCAnalystL2) https://profile.hackthebox.com/profile/019fb127-c67a-730c-b2f4-bac44bf84b92 (no utm params) · Credly https://www.credly.com/users/otabek-yakubov-soc · Telegram portfolio channel https://t.me/yakubov_portfolio (labs, certificates and course work as proof) · Email yakubov99it@gmail.com · Telegram (personal) @YaKuBoV06_99. No phone number.
 
-## 8. Contact form
-- Netlify Forms only. No backend, no secrets. Notifications go to yakubov99it@gmail.com, which must be a Netlify team member's address or a confirmed recipient.
+**CV.** /cv/Yakubov_Otabek_SOC_Analyst_L1_EN.pdf, _RU.pdf, _UZ.pdf. The owner adds the files. Each language page highlights its own CV first. A CV button renders only if its file exists in `site/cv/`.
+
+## 8. Contact form (Phase 6)
+- Netlify Forms only. No backend, no key or token ever in the repo. Notifications go to yakubov99it@gmail.com, which must be a Netlify team member's address or a confirmed recipient (it is not the Netlify login address).
 - One form name, `contact`, on all three pages, plus a hidden `lang` field.
 - Static and detectable at deploy: `name`, `data-netlify="true"`, hidden `form-name`, `netlify-honeypot="bot-field"`.
 - JS fetch POST to "/" (application/x-www-form-urlencoded) with loading, success and error states.

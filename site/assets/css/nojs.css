@@ -1,0 +1,8 @@
+/* Loaded only through <noscript>: without JavaScript the mobile menu is shown as a plain list of links. */
+@media (max-width: 899.98px) {
+  .menu-toggle { display: none; }
+  .site-header__inner { flex-wrap: wrap; }
+  .site-nav { display: block; position: static; order: 4; width: 100%; border: 0; background: transparent; }
+  .site-nav__list { flex-direction: row; flex-wrap: wrap; gap: 4px 18px; padding: 0 0 4px; font-size: 15px; }
+  .site-nav__list a { display: inline-block; padding: 8px 0; border-bottom: 0; }
+}

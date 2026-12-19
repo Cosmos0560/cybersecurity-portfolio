@@ -1,0 +1,300 @@
+{{! Source of site/index.html, site/ru/index.html and site/uz/index.html. Syntax: README.md "Build". }}
+<!DOCTYPE html>
+<html lang="{{$lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<link rel="canonical" href="{{$canonical}}">
+{{#each $alternates}}<link rel="alternate" hreflang="{{.hreflang}}" href="{{.href}}">
+{{/each}}<meta name="theme-color" content="#05080F">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{$canonical}}">
+<meta property="og:locale" content="{{$ogLocale}}">
+<meta property="og:site_name" content="yakubov.codes">
+<meta name="twitter:card" content="summary">
+{{#each $preloads}}<link rel="preload" href="{{.href}}" as="font" type="font/woff2" crossorigin>
+{{/each}}<link rel="stylesheet" href="{{$root}}assets/css/main.css">
+<noscript><link rel="stylesheet" href="{{$root}}assets/css/nojs.css"></noscript>
+<link rel="icon" href="{{$root}}assets/img/favicon.svg" type="image/svg+xml">
+<script src="{{$root}}assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{a11y.skip}}</a>
+<div class="smoke" aria-hidden="true"><canvas class="smoke__canvas" id="smoke-canvas"></canvas></div>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true">OY</span>
+      <span class="brand__name">yakubov.codes</span>
+      <span class="sr-only">{{a11y.home}}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="menu-toggle__label">{{nav.menu}}</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{a11y.mainNav}}">
+      <ul class="site-nav__list">
+        <li><a href="#projects">{{nav.projects}}</a></li>
+        <li><a href="#certifications">{{nav.certifications}}</a></li>
+        <li><a href="#ctf">{{nav.ctf}}</a></li>
+        <li><a href="#skills">{{nav.skills}}</a></li>
+        <li><a href="#about">{{nav.about}}</a></li>
+        <li><a href="#contact">{{nav.contact}}</a></li>
+      </ul>
+    </nav>
+    <nav class="lang-switch" aria-label="{{a11y.langNav}}">
+      <ul class="lang-switch__list">
+        {{#each $languages}}<li><a href="{{.href}}" hreflang="{{.code}}" lang="{{.code}}"{{#if .current}} aria-current="page"{{/if}}>{{.label}}<span class="sr-only"> — {{.name}}</span></a></li>
+        {{/each}}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero container" id="top" aria-labelledby="hero-title">
+  <div class="hero__intro">
+    <p class="eyebrow">{{hero.eyebrow}}</p>
+    <h1 class="hero__title" id="hero-title">{{hero.name}}</h1>
+    <p class="hero__role">{{hero.role}}</p>
+    <p class="hero__lead">{{hero.lead}}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#projects">{{hero.ctaProjects}}</a>
+      {{#each $cv}}<a class="btn btn--secondary" href="{{.href}}" hreflang="{{.lang}}" type="application/pdf" download>{{hero.ctaCv}} <span class="btn__tag">{{.label}}</span></a>
+      {{/each}}<a class="btn btn--ghost" href="#contact">{{hero.ctaContact}}</a>
+    </div>
+    <dl class="stats">
+      <div class="stats__item"><dt class="stats__label">{{hero.statCertLabel}}</dt><dd class="stats__value">SAL1</dd></div>
+      <div class="stats__item"><dt class="stats__label">{{hero.statToolsLabel}}</dt><dd class="stats__value">{{$releasedCount}}</dd></div>
+      <div class="stats__item"><dt class="stats__label">{{hero.statGpaLabel}}</dt><dd class="stats__value">5.0</dd></div>
+    </dl>
+  </div>
+
+  <aside class="playbook card" aria-labelledby="playbook-title">
+    <div class="playbook__bar">
+      <h2 class="playbook__file" id="playbook-title">triage.playbook</h2>
+      <span class="playbook__hint">{{playbook.hint}}</span>
+    </div>
+    <ol class="playbook__steps" role="list">
+      <li><span class="playbook__num" aria-hidden="true">01</span><div><p class="playbook__step">{{playbook.step1Title}}</p><p class="playbook__text">{{playbook.step1Text}}</p></div></li>
+      <li><span class="playbook__num" aria-hidden="true">02</span><div><p class="playbook__step">{{playbook.step2Title}}</p><p class="playbook__text">{{playbook.step2Text}}</p></div></li>
+      <li><span class="playbook__num" aria-hidden="true">03</span><div><p class="playbook__step">{{playbook.step3Title}}</p><p class="playbook__text">{{playbook.step3Text}}</p></div></li>
+      <li><span class="playbook__num" aria-hidden="true">04</span><div><p class="playbook__step">{{playbook.step4Title}}</p><p class="playbook__text">{{playbook.step4Text}}</p></div></li>
+    </ol>
+    <div class="code-block">
+      <p class="code-block__comment"># {{playbook.exampleLabel}}</p>
+      <dl class="code-block__rows">
+        <div><dt>rule</dt><dd>{{playbook.exampleRule}}</dd></div>
+        <div><dt>data</dt><dd>EventID 4625 → 4624</dd></div>
+        <div><dt>map</dt><dd>T1110 · Brute Force</dd></div>
+        <div><dt>action</dt><dd class="code-block__accent">{{playbook.exampleAction}}</dd></div>
+      </dl>
+    </div>
+  </aside>
+</section>
+
+<section class="section container" id="projects" aria-labelledby="projects-title">
+  <p class="section-label"><span aria-hidden="true">01 / </span>{{projects.label}}</p>
+  <h2 class="section-title" id="projects-title">{{projects.title}}</h2>
+  <p class="section-intro">{{projects.intro}}</p>
+  <ul class="grid grid--featured" role="list">
+    {{#each projects.featured}}<li>
+      <article class="card project{{#if .isProgress}} project--progress{{/if}}">
+        <div class="project__head">
+          <h3 class="project__name">{{.name}}</h3>
+          {{#if .isReleased}}<span class="badge">{{.version}}</span>{{/if}}{{#if .isProgress}}<span class="badge badge--progress">{{projects.inProgress}}</span>{{/if}}
+        </div>
+        <p class="project__text">{{.tagline}}</p>
+        <ul class="tags" aria-label="{{projects.tagsLabel}}">{{#each .tags}}<li>{{.}}</li>{{/each}}</ul>
+        <div class="project__foot">
+          {{#if .releaseDate}}<p class="meta">{{projects.released}} <time datetime="{{.releaseDate}}">{{.releaseDate}}</time></p>{{/if}}
+          {{#if .repoUrl}}<a class="ext-link" href="{{.repoUrl}}">{{.repoLabel}}<svg class="ext-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg></a>{{/if}}
+        </div>
+      </article>
+    </li>
+    {{/each}}
+  </ul>
+  {{#if $hasProjectsMore}}
+  <h3 class="subsection-title">{{projects.moreTitle}}</h3>
+  <ul class="grid grid--compact" role="list">
+    {{#each projects.more}}<li>
+      <article class="card project{{#if .isProgress}} project--progress{{/if}}">
+        <div class="project__head">
+          <h4 class="project__name">{{.name}}</h4>
+          {{#if .isReleased}}<span class="badge">{{.version}}</span>{{/if}}{{#if .isProgress}}<span class="badge badge--progress">{{projects.inProgress}}</span>{{/if}}
+        </div>
+        <p class="project__text">{{.tagline}}</p>
+        <ul class="tags" aria-label="{{projects.tagsLabel}}">{{#each .tags}}<li>{{.}}</li>{{/each}}</ul>
+        <div class="project__foot">
+          {{#if .releaseDate}}<p class="meta">{{projects.released}} <time datetime="{{.releaseDate}}">{{.releaseDate}}</time></p>{{/if}}
+          {{#if .repoUrl}}<a class="ext-link" href="{{.repoUrl}}">{{.repoLabel}}<svg class="ext-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg></a>{{/if}}
+        </div>
+      </article>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</section>
+
+<section class="section container" id="certifications" aria-labelledby="certs-title">
+  <p class="section-label"><span aria-hidden="true">02 / </span>{{certs.label}}</p>
+  <h2 class="section-title" id="certs-title">{{certs.title}}</h2>
+  <div class="grid grid--cards">
+    {{#if $hasEarned}}<div class="card">
+      <h3 class="card-label">{{certs.earnedTitle}}</h3>
+      <ul class="rows" role="list">
+        {{#each certs.earned}}<li class="row">
+          <div>
+            <p class="row__title">{{.name}}</p>
+            <p class="row__sub">{{.issuer}}{{#if .date}} · <time datetime="{{.date}}">{{.date}}</time>{{/if}}{{#if .score}} · {{.score}}{{/if}}</p>
+          </div>
+          {{#if .url}}<a class="ext-link row__link" href="{{.url}}">{{certs.view}}<svg class="ext-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg></a>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+      <p class="card-note"><a class="ext-link" href="https://www.credly.com/users/otabek-yakubov-soc">{{certs.credly}}<svg class="ext-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg></a></p>
+    </div>{{/if}}
+    {{#if $hasLearning}}<div class="card card--progress">
+      <h3 class="card-label card-label--progress">{{certs.learningTitle}}</h3>
+      <ul class="rows" role="list">
+        {{#each certs.learning}}<li class="row">
+          <div>
+            <p class="row__title">{{.name}}</p>
+            <p class="row__sub">{{.issuer}}</p>
+          </div>
+          <p class="row__status">{{.detail}}</p>
+        </li>
+        {{/each}}
+      </ul>
+    </div>{{/if}}
+  </div>
+</section>
+
+{{#if $hasCtf}}<section class="section container" id="ctf" aria-labelledby="ctf-title">
+  <p class="section-label"><span aria-hidden="true">03 / </span>{{ctf.label}}</p>
+  <h2 class="section-title" id="ctf-title">{{ctf.title}}</h2>
+  {{#each ctf}}<article class="card ctf">
+    <div class="ctf__head">
+      <h3 class="ctf__name">{{.name}}</h3>
+      <p class="badge badge--result">{{.result}}</p>
+    </div>
+    <dl class="facts">
+      <div><dt>{{ctf.dateLabel}}</dt><dd><time datetime="{{.date}}">{{.date}}</time>, {{.time}}</dd></div>
+      <div><dt>{{ctf.teamLabel}}</dt><dd>{{.team}} · {{.teamSize}} {{ctf.members}}</dd></div>
+      <div><dt>{{ctf.roleLabel}}</dt><dd>{{.role}}</dd></div>
+    </dl>
+    <p class="ctf__text">{{.challenges}}</p>
+    <p class="ctf__summary">{{.summary}}</p>
+  </article>
+  {{/each}}
+</section>{{/if}}
+
+<section class="section container" id="skills" aria-labelledby="skills-title">
+  <p class="section-label"><span aria-hidden="true">04 / </span>{{skills.label}}</p>
+  <h2 class="section-title" id="skills-title">{{skills.title}}</h2>
+  <ul class="grid grid--skills" role="list">
+    <li class="card skill"><h3 class="skill__title">{{skills.siemTitle}}</h3><ul class="chips" role="list">{{#each skills.siem}}<li>{{.}}</li>{{/each}}</ul></li>
+    <li class="card skill"><h3 class="skill__title">{{skills.logsTitle}}</h3><ul class="chips" role="list">{{#each skills.logs}}<li>{{.}}</li>{{/each}}</ul></li>
+    <li class="card skill"><h3 class="skill__title">{{skills.networkTitle}}</h3><ul class="chips" role="list">{{#each skills.network}}<li>{{.}}</li>{{/each}}</ul></li>
+    <li class="card skill"><h3 class="skill__title">{{skills.frameworksTitle}}</h3><ul class="chips" role="list">{{#each skills.frameworks}}<li>{{.}}</li>{{/each}}</ul></li>
+    <li class="card skill"><h3 class="skill__title">{{skills.systemsTitle}}</h3><ul class="chips" role="list">{{#each skills.systems}}<li>{{.}}</li>{{/each}}</ul></li>
+    <li class="card skill"><h3 class="skill__title">{{skills.scriptingTitle}}</h3><ul class="chips" role="list">{{#each skills.scripting}}<li>{{.}}</li>{{/each}}</ul></li>
+  </ul>
+</section>
+
+<section class="section container" id="about" aria-labelledby="about-title">
+  <p class="section-label"><span aria-hidden="true">05 / </span>{{about.label}}</p>
+  <h2 class="section-title" id="about-title">{{about.title}}</h2>
+  <div class="prose">
+    <p>{{about.p1}}</p>
+    <p>{{about.p2}}</p>
+    <p class="prose__strong">{{about.p3}}</p>
+  </div>
+</section>
+
+<section class="section container" id="education" aria-labelledby="education-title">
+  <p class="section-label"><span aria-hidden="true">06 / </span>{{education.label}}</p>
+  <h2 class="section-title" id="education-title">{{education.title}}</h2>
+  <ul class="grid grid--cards" role="list">
+    <li class="card edu">
+      <p class="meta">{{education.itpuYears}}</p>
+      <h3 class="edu__title">{{education.itpuDegree}}</h3>
+      <p class="edu__org">{{education.itpuOrg}}</p>
+      <p class="edu__text">{{education.itpuDetail}}</p>
+    </li>
+    <li class="card edu">
+      <p class="meta">{{education.ustudyYears}}</p>
+      <h3 class="edu__title">{{education.ustudyProgram}}</h3>
+      <p class="edu__org">{{education.ustudyOrg}}</p>
+      <p class="edu__text">{{education.ustudyDetail}}</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section container" id="languages" aria-labelledby="languages-title">
+  <p class="section-label"><span aria-hidden="true">07 / </span>{{languages.label}}</p>
+  <h2 class="section-title" id="languages-title">{{languages.title}}</h2>
+  <dl class="langs">
+    <div class="langs__item"><dt>{{languages.uzbek}}</dt><dd>{{languages.native}}</dd></div>
+    <div class="langs__item"><dt>{{languages.russian}}</dt><dd>B1</dd></div>
+    <div class="langs__item"><dt>{{languages.english}}</dt><dd>B2</dd></div>
+  </dl>
+</section>
+
+<section class="section container" id="contact" aria-labelledby="contact-title">
+  <div class="contact card card--accent">
+    <div class="contact__info">
+      <p class="section-label"><span aria-hidden="true">08 / </span>{{contact.label}}</p>
+      <h2 class="section-title" id="contact-title">{{contact.title}}</h2>
+      <p class="section-intro">{{contact.intro}}</p>
+      <ul class="contact-links" role="list">
+        <li><a href="mailto:yakubov99it@gmail.com"><span class="contact-links__k">{{contact.email}}</span><span class="contact-links__v">yakubov99it@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/otabek-yakubov-a68007197"><span class="contact-links__k">LinkedIn</span><span class="contact-links__v">otabek-yakubov</span></a></li>
+        <li><a href="https://github.com/Cosmos0560"><span class="contact-links__k">GitHub</span><span class="contact-links__v">Cosmos0560</span></a></li>
+        <li><a href="https://tryhackme.com/p/SOCAnalystL2"><span class="contact-links__k">TryHackMe</span><span class="contact-links__v">SOCAnalystL2</span></a></li>
+        <li><a href="https://profile.hackthebox.com/profile/019fb127-c67a-730c-b2f4-bac44bf84b92"><span class="contact-links__k">Hack The Box</span><span class="contact-links__v">@SOCAnalystL2</span></a></li>
+        <li><a href="https://www.credly.com/users/otabek-yakubov-soc"><span class="contact-links__k">Credly</span><span class="contact-links__v">otabek-yakubov-soc</span></a></li>
+        <li><a href="https://t.me/yakubov_portfolio"><span class="contact-links__k">{{contact.telegramChannel}}</span><span class="contact-links__v">@yakubov_portfolio</span></a></li>
+        <li><a href="https://t.me/YaKuBoV06_99"><span class="contact-links__k">{{contact.telegramPersonal}}</span><span class="contact-links__v">@YaKuBoV06_99</span></a></li>
+      </ul>
+    </div>
+    <form class="contact-form" method="post" aria-labelledby="form-title">
+      <h3 class="contact-form__title" id="form-title">{{form.title}}</h3>
+      <div class="field">
+        <label for="f-name">{{form.name}}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="f-email">{{form.email}}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="f-subject">{{form.subject}}</label>
+        <input id="f-subject" name="subject" type="text" autocomplete="off" required maxlength="150">
+      </div>
+      <div class="field">
+        <label for="f-message">{{form.message}}</label>
+        <textarea id="f-message" name="message" rows="6" autocomplete="off" required maxlength="5000"></textarea>
+      </div>
+      <button class="btn btn--primary contact-form__send" type="submit">{{form.send}}</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <p>{{footer.copyright}}</p>
+    <p class="site-footer__motto">{{footer.motto}}</p>
+  </div>
+</footer>
+</body>
+</html>

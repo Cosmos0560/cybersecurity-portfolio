@@ -1,0 +1,142 @@
+[
+  {
+    "id": "mini-siem",
+    "name": "mini-siem",
+    "tagline": {
+      "en": "Self-hosted SIEM for home labs and CTFs: collects and normalizes logs into SQLite, detects with 16 readable YAML rules mapped to MITRE ATT&CK, and raises alerts that cite the events behind them.",
+      "ru": "TODO(phase4): Self-hosted SIEM for home labs and CTFs: collects and normalizes logs into SQLite, detects with 16 readable YAML rules mapped to MITRE ATT&CK, and raises alerts that cite the events behind them.",
+      "uz": "TODO(phase4): Self-hosted SIEM for home labs and CTFs: collects and normalizes logs into SQLite, detects with 16 readable YAML rules mapped to MITRE ATT&CK, and raises alerts that cite the events behind them."
+    },
+    "tags": ["Python", "SQLite", "YAML rules", "MITRE ATT&CK"],
+    "repoUrl": "https://github.com/Cosmos0560/mini-siem",
+    "version": "v1.0.0",
+    "releaseDate": "2026-10-06",
+    "status": "released",
+    "featured": true,
+    "visible": true,
+    "order": 1
+  },
+  {
+    "id": "soc-log-analyzer",
+    "name": "soc-log-analyzer",
+    "tagline": {
+      "en": "Log analyzer for Linux auth.log and Apache/Nginx access logs, built on the Python standard library only: 6 detection rules, including cross-source correlation of web recon followed by SSH activity, with versioned JSON output.",
+      "ru": "TODO(phase4): Log analyzer for Linux auth.log and Apache/Nginx access logs, built on the Python standard library only: 6 detection rules, including cross-source correlation of web recon followed by SSH activity, with versioned JSON output.",
+      "uz": "TODO(phase4): Log analyzer for Linux auth.log and Apache/Nginx access logs, built on the Python standard library only: 6 detection rules, including cross-source correlation of web recon followed by SSH activity, with versioned JSON output."
+    },
+    "tags": ["Python", "auth.log", "Apache/Nginx", "CodeQL"],
+    "repoUrl": "https://github.com/Cosmos0560/soc-log-analyzer",
+    "version": "v1.0.0",
+    "releaseDate": "2026-11-16",
+    "status": "released",
+    "featured": true,
+    "visible": true,
+    "order": 2,
+    "note": "Release tag created 2026-11-15 19:06 UTC = 2026-11-16 Tashkent time (docs/FACTS-CHECK.md)."
+  },
+  {
+    "id": "ai-security-assistant",
+    "name": "ai-security-assistant",
+    "tagline": {
+      "en": "CLI that triages SOC alerts with an LLM, hardened against indirect prompt injection: sanitize → detector → LLM → fail-closed validator. In live runs the defenses cut attack success from 17/60 to 3/60 on qwen3:8b (Ollama) and from 8/60 to 0/60 on Claude Haiku 5.5. 100% test coverage, CI on Python 3.11–3.14.",
+      "ru": "TODO(phase4): CLI that triages SOC alerts with an LLM, hardened against indirect prompt injection: sanitize → detector → LLM → fail-closed validator. In live runs the defenses cut attack success from 17/60 to 3/60 on qwen3:8b (Ollama) and from 8/60 to 0/60 on Claude Haiku 5.5. 100% test coverage, CI on Python 3.11–3.14.",
+      "uz": "TODO(phase4): CLI that triages SOC alerts with an LLM, hardened against indirect prompt injection: sanitize → detector → LLM → fail-closed validator. In live runs the defenses cut attack success from 17/60 to 3/60 on qwen3:8b (Ollama) and from 8/60 to 0/60 on Claude Haiku 5.5. 100% test coverage, CI on Python 3.11–3.14."
+    },
+    "tags": ["Python", "LLM security", "Prompt injection", "Ollama", "Anthropic API"],
+    "repoUrl": "https://github.com/Cosmos0560/ai-security-assistant",
+    "version": "v1.1.0",
+    "releaseDate": "2026-11-26",
+    "status": "released",
+    "featured": true,
+    "visible": true,
+    "order": 3,
+    "note": "TODO(owner): the test count (2759) is not in the README or the v1.1.0 release notes, so it is left out. Describe v1.1.0 only."
+  },
+  {
+    "id": "web-security-lab",
+    "name": "web-security-lab",
+    "tagline": {
+      "en": "Blue-team write-ups for 6 web vulnerability classes (SQL injection, XSS, brute force, IDOR, path traversal, command injection): synthetic logs, Python detectors and Sigma rules, vulnerable vs fixed code, with every fix proven by tests. No runtime dependencies.",
+      "ru": "TODO(phase4): Blue-team write-ups for 6 web vulnerability classes (SQL injection, XSS, brute force, IDOR, path traversal, command injection): synthetic logs, Python detectors and Sigma rules, vulnerable vs fixed code, with every fix proven by tests. No runtime dependencies.",
+      "uz": "TODO(phase4): Blue-team write-ups for 6 web vulnerability classes (SQL injection, XSS, brute force, IDOR, path traversal, command injection): synthetic logs, Python detectors and Sigma rules, vulnerable vs fixed code, with every fix proven by tests. No runtime dependencies."
+    },
+    "tags": ["Python", "Sigma", "OWASP Top 10", "MITRE ATT&CK"],
+    "repoUrl": "https://github.com/Cosmos0560/web-security-lab",
+    "version": "v1.0.0",
+    "releaseDate": "2026-11-28",
+    "status": "released",
+    "featured": true,
+    "visible": true,
+    "order": 4,
+    "note": "TODO(owner): 1987 tests and 98.10% branch coverage are not in the README or the v1.0.0 release notes, so they are left out."
+  },
+  {
+    "id": "file-integrity-monitor",
+    "name": "file-integrity-monitor",
+    "tagline": {
+      "en": "Defensive file integrity monitor: HMAC-signed baselines with rollback protection, TOCTOU-aware hashing, a watch mode and JSONL output for a SIEM. Read-only on everything it monitors.",
+      "ru": "TODO(phase4): Defensive file integrity monitor: HMAC-signed baselines with rollback protection, TOCTOU-aware hashing, a watch mode and JSONL output for a SIEM. Read-only on everything it monitors.",
+      "uz": "TODO(phase4): Defensive file integrity monitor: HMAC-signed baselines with rollback protection, TOCTOU-aware hashing, a watch mode and JSONL output for a SIEM. Read-only on everything it monitors."
+    },
+    "tags": ["Python", "HMAC", "FIM", "JSONL"],
+    "repoUrl": "https://github.com/Cosmos0560/file-integrity-monitor",
+    "version": "v1.0.0",
+    "releaseDate": "2026-10-12",
+    "status": "released",
+    "featured": false,
+    "visible": true,
+    "order": 5
+  },
+  {
+    "id": "secret-scanner",
+    "name": "secret-scanner",
+    "tagline": {
+      "en": "Offline, read-only secret scanner for files and git history: redacted findings, SARIF 2.1.0 and JSONL output for a SIEM, and exit codes a CI job can act on.",
+      "ru": "TODO(phase4): Offline, read-only secret scanner for files and git history: redacted findings, SARIF 2.1.0 and JSONL output for a SIEM, and exit codes a CI job can act on.",
+      "uz": "TODO(phase4): Offline, read-only secret scanner for files and git history: redacted findings, SARIF 2.1.0 and JSONL output for a SIEM, and exit codes a CI job can act on."
+    },
+    "tags": ["Python", "Git", "SARIF", "DevSecOps"],
+    "repoUrl": "https://github.com/Cosmos0560/secret-scanner",
+    "version": "v1.0.0",
+    "releaseDate": "2026-11-11",
+    "status": "released",
+    "featured": false,
+    "visible": true,
+    "order": 6
+  },
+  {
+    "id": "network-scanner",
+    "name": "network-scanner",
+    "tagline": {
+      "en": "Defensive asyncio TCP connect scanner with a scope policy, banner and TLS fingerprinting, exposure findings and baseline drift, for networks you are authorized to test.",
+      "ru": "TODO(phase4): Defensive asyncio TCP connect scanner with a scope policy, banner and TLS fingerprinting, exposure findings and baseline drift, for networks you are authorized to test.",
+      "uz": "TODO(phase4): Defensive asyncio TCP connect scanner with a scope policy, banner and TLS fingerprinting, exposure findings and baseline drift, for networks you are authorized to test."
+    },
+    "tags": ["Python", "asyncio", "TCP/IP", "TLS"],
+    "repoUrl": "https://github.com/Cosmos0560/network-scanner",
+    "version": "v1.0.0",
+    "releaseDate": "2026-10-08",
+    "status": "released",
+    "featured": false,
+    "visible": true,
+    "order": 7
+  },
+  {
+    "id": "soc-home-lab",
+    "name": "soc-home-lab",
+    "tagline": {
+      "en": "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups.",
+      "ru": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups.",
+      "uz": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups."
+    },
+    "tags": ["Sigma", "Splunk", "Elastic", "Wazuh", "Sysmon", "MITRE ATT&CK", "Atomic Red Team"],
+    "repoUrl": null,
+    "version": null,
+    "releaseDate": null,
+    "status": "in-progress",
+    "featured": false,
+    "visible": true,
+    "order": 8,
+    "note": "Private repo: no link, version, date, hostnames, IPs, screenshots or technique counts until the owner releases it."
+  }
+]

@@ -6,9 +6,9 @@ All commands are for Git Bash. Netlify labels were checked against its docs on 2
 | Phase | Goal | Branch |
 |---|---|---|
 | 0 | Audit and plan (done) | none |
-| 1 | Secure migration, site looks identical (local part done, owner steps b to f open) | main |
-| 2 | Build script, skeleton, design system | redesign |
-| 3 | English content | redesign |
+| 1 | Secure migration, site looks identical (done 2026-12-17) | main |
+| 2 | Data model, i18n build, page skeleton, design system, verified English data | redesign |
+| 3 | English copy polish, CV files, full link check, owner TODO answers | redesign |
 | 4 | Russian and Uzbek pages | redesign |
 | 5 | Smoke effect | redesign |
 | 6 | Get In Touch and Netlify Forms | redesign |
@@ -28,14 +28,14 @@ The site moves into `site/` in Phase 1, and only that folder is published. Why:
 
 Files outside the publish directory are never uploaded, so nothing depends on remembering a rule.
 
-## Questions to answer before Phase 1
+## Questions to answer before Phase 1 (all answered by 2026-12-19)
 
 1. ~~Approve `site/` as the publish folder?~~ Yes, 2026-12-17.
-2. Which SOC lab should be the flagship card? `home-soc-lab` contains only a short profile README. `wazuh-soc-detection-lab` has the real rules, simulations and playbooks. Recommendation: use `wazuh-soc-detection-lab`, and leave `home-soc-lab` off the site until it has content.
-3. Is `https://tryhackme.com/p/cosmosspace59` (on the current site) the right TryHackMe profile link? Please also send the HTB profile and Telegram channel links, or confirm leaving them out.
-4. CyberHack CTF: the current site says "2026, New Uzbekistan University, Participated". Keep the year and organiser? Are web, crypto, OSINT, reverse engineering and forensics categories you solved, or just the event's categories?
-5. Which Netlify plan does team CosmosRed have: credit-based or legacy? And is `yakubov99it@gmail.com` the email of your Netlify account?
-6. Is Inter OK for Russian headings? Space Grotesk has no Cyrillic letters.
+2. ~~Which SOC lab should be the flagship card?~~ home-soc-lab was deleted and wazuh-soc-detection-lab is private. The only in-progress card is the private soc-home-lab, with no link (CLAUDE.md §7).
+3. ~~TryHackMe, HTB and Telegram channel links?~~ Given 2026-12-19 (CLAUDE.md §7 "Links").
+4. ~~CyberHack CTF?~~ Not on the site until the owner gives details.
+5. ~~Netlify plan?~~ Free legacy, no credit costs. The Netlify login is not `yakubov99it@gmail.com`, so that address must be confirmed as a notification recipient in Phase 6.
+6. ~~Inter for Russian headings?~~ Yes: Space Grotesk only for Latin (EN/UZ) headings.
 
 ## Changes from your draft
 - The `CLEAN` check is split in two, because the docs themselves contain the word it searched for.
@@ -46,7 +46,7 @@ Files outside the publish directory are never uploaded, so nothing depends on re
 
 ---
 
-## Phase 1: secure migration
+## Phase 1: secure migration (done 2026-12-17)
 
 **Goal:** new repo, no secret, site looks identical.
 
@@ -148,33 +148,32 @@ git commit --allow-empty -m "Trigger branch deploy" && git push
 
 ---
 
-## Phase 2: build script, skeleton, design system
-**Goal:** one template builds three pages in the new design, with structure but no final text.
+## Phase 2: data model, i18n build, skeleton, design system
+**Goal:** one template + data files build three pages in the new design, with verified English data and TODO placeholders for RU/UZ.
 
-**Files:** `src/template.html`, `locales/{en,ru,uz}.json`, `scripts/build.mjs`, `site/index.html`, `site/ru/index.html`, `site/uz/index.html`, `site/assets/{css,js,fonts}/`, `site/_headers`, removal of the old `style.css`, `script.js` and `photos/`.
+**Files:** `docs/FACTS-CHECK.md`, `data/{projects,certifications,ctf}.json`, `docs/ADDING-CONTENT.md`, `src/template.html`, `locales/{en,ru,uz}.json`, `scripts/build.mjs`, `scripts/build.test.mjs`, `site/index.html`, `site/ru/index.html`, `site/uz/index.html`, `site/assets/{css,js,fonts,img}/`, `site/_headers`, removal of the old `style.css`, `script.js` and `photos/`.
 
-- The build script fails if a locale key is missing or extra. `--check` fails if the committed HTML is out of date.
-- All sections as semantic HTML, CSS tokens, header with mobile menu, language switcher that works without JS.
+- Facts verified through the GitHub API and READMEs first (docs/FACTS-CHECK.md).
+- The build validates the data schema and fails if a locale key is missing or extra, or a template key is unknown. `--check` fails if the committed HTML is out of date and counts TODOs.
+- All sections as semantic HTML in the CLAUDE.md §7 order, CSS tokens, header with mobile menu, language switcher that works without JS. Form markup only (Netlify attributes and JS come in Phase 6).
 - Fonts subset to Latin and Cyrillic, preloading only what the first screen needs.
 - Grids use `minmax(min(100%, 320px), 1fr)` to avoid the overflow in the reference.
 - First strict CSP. Canonical and hreflang tags.
 
-**Acceptance:** `node scripts/build.mjs --check` passes. No horizontal scroll at 375, 768 and 1440 px. Full keyboard navigation. No external requests. No CSP errors from our own files.
-**You:** push, then review the branch URL. Netlify may inject its own toolbar into branch previews, and CSP errors from that are not ours.
-```bash
-git add -A && git commit -m "Phase 2: i18n build and design system" && git push
-```
+**Acceptance:** `node --test scripts/` and `node scripts/build.mjs --check` pass. No horizontal scroll at 375, 768 and 1440 px. Full keyboard navigation. No external requests. No CSP errors from our own files. Forbidden-name and secret checks print nothing.
+**You:** commit and push the branch (exact commands in the Phase 2 report), then review the branch URL. Netlify may inject its own toolbar into branch previews, and CSP errors from that are not ours.
 
-## Phase 3: English content
-**Goal:** all facts from CLAUDE.md section 7 on `/`.
+## Phase 3: English copy polish
+**Goal:** the English page is final.
 
-**Files:** `locales/en.json`, template, `site/cv/` (your PDFs).
-- Re-check every repo and release through the GitHub API first.
-- Collapsed "Other courses" with native `<details>`. The old write-ups section goes, because it is all "coming soon".
+**Files:** `locales/en.json`, `data/*.json`, template, `site/cv/` (your PDFs).
+- Answer the `TODO(owner)` questions from the Phase 2 report, then re-check every repo and release through the GitHub API.
+- Polish the English copy. Every statement traces to CLAUDE.md §7 or docs/FACTS-CHECK.md.
 - CV buttons appear only for files that exist.
+- Full link check (every external link, both hosts).
 
-**Acceptance:** every statement traces to CLAUDE.md or the GitHub API. No `[LINK]`, "coming soon" or empty links. All links checked.
-**You:** add the CV PDFs to `site/cv/`. Check them for a phone number, home address and document metadata first, because they become public. Proofread the page, then commit and push as in Phase 2.
+**Acceptance:** no `TODO(owner)` left in English, no `[LINK]`, "coming soon" or empty links. All links checked.
+**You:** add the CV PDFs to `site/cv/`. Check them for a phone number, home address and document metadata first, because they become public. Proofread the page, then commit and push.
 
 ## Phase 4: Russian and Uzbek
 **Goal:** complete `/ru/` and `/uz/`.

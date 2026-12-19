@@ -19,3 +19,6 @@ lh-*.html
 .env*
 .netlify/
 .claude/settings.local.json
+
+# other AI tools (never committed)
+AGENTS.md

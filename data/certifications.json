@@ -1,0 +1,68 @@
+{
+  "earned": [
+    {
+      "id": "thm-sal1",
+      "name": "Security Analyst Level 1 (SAL1)",
+      "issuer": "TryHackMe",
+      "date": "2026-12-08",
+      "score": null,
+      "url": "https://assets.tryhackme.com/certification-certificate/6b17ddf17b45d31b62a47084.pdf",
+      "visible": true,
+      "note": "TODO(owner): the score 985/1000 is not on the certificate PDF or Credly. Give a public source to show it."
+    },
+    {
+      "id": "thm-sec1",
+      "name": "Cyber Security 101 (SEC1)",
+      "issuer": "TryHackMe",
+      "date": null,
+      "score": null,
+      "url": null,
+      "visible": true,
+      "note": "TODO(owner): date (owner said Oct 2026) and a public link are not confirmed by TryHackMe or Credly yet."
+    }
+  ],
+  "learning": [
+    {
+      "id": "htb-soc-analyst",
+      "name": "SOC Analyst path",
+      "issuer": "Hack The Box Academy",
+      "detail": {
+        "en": "Working toward CDSA",
+        "ru": "TODO(phase4): Working toward CDSA",
+        "uz": "TODO(phase4): Working toward CDSA"
+      },
+      "date": null,
+      "score": null,
+      "url": null,
+      "visible": true
+    },
+    {
+      "id": "google-cybersecurity",
+      "name": "Google Cybersecurity Professional Certificate",
+      "issuer": "Google · Coursera",
+      "detail": {
+        "en": "4 courses completed, 5th in progress",
+        "ru": "TODO(phase4): 4 courses completed, 5th in progress",
+        "uz": "TODO(phase4): 4 courses completed, 5th in progress"
+      },
+      "date": null,
+      "score": null,
+      "url": null,
+      "visible": true
+    },
+    {
+      "id": "thm-ai-security",
+      "name": "AI Security path",
+      "issuer": "TryHackMe",
+      "detail": {
+        "en": "Working toward AI1",
+        "ru": "TODO(phase4): Working toward AI1",
+        "uz": "TODO(phase4): Working toward AI1"
+      },
+      "date": null,
+      "score": null,
+      "url": null,
+      "visible": true
+    }
+  ]
+}
