@@ -104,6 +104,6 @@
 2. SEC1: the date and a public link (TryHackMe certificate URL)?
 3. "2759 tests" (ai-security-assistant v1.1.0) and "1987 tests / 98.10% branch coverage" (web-security-lab v1.0.0): where are they published? Without a source they stay off.
 4. soc-log-analyzer release date: shown as 2026-11-16 (Tashkent time; UTC 2026-11-15). OK?
-5. CLAUDE.md now records the Netlify login email (oyakubov526@gmail.com), and the repo is public. Keep it there, or remove it?
+5. ~~Netlify login email in CLAUDE.md?~~ Removed at the owner's request (2026-12-19). CLAUDE.md now says "owner's Netlify account (email not stored in repo)".
 
 **Manual steps for the owner:** review `git status`, commit and push `redesign` (commands in the session's final report), then check https://redesign--cs-portfoliosite.netlify.app at 375, 768 and 1440 px.

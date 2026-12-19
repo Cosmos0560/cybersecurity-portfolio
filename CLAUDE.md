@@ -19,7 +19,7 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - **Domain:** yakubov.codes at Name.com, with Name.com nameservers. Paid until 2027-06-08, auto-renew OFF, renewal $94.99/yr. Decide on renewing or a cheaper domain before May 2027.
 - **DNS:** A @ → 75.2.60.5. CNAME www → cs-portfoliosite.netlify.app. Netlify's unused DNS zone is harmless.
 - **HTTPS:** Netlify (Let's Encrypt) covers yakubov.codes and www.yakubov.codes, auto-renews before 2027-03-17. www → apex 301 works.
-- **Netlify:** Free **legacy** plan, project cs-portfoliosite, owner team "Student-Accaunt" (Netlify login oyakubov526@gmail.com). Production branch `main`, build command empty, publish directory `site`. Fallback URL https://cs-portfoliosite.netlify.app.
+- **Netlify:** Free **legacy** plan, project cs-portfoliosite, owner team "Student-Accaunt" (Netlify login: owner's Netlify account (email not stored in repo)). Production branch `main`, build command empty, publish directory `site`. Fallback URL https://cs-portfoliosite.netlify.app.
 - **Branch deploys:** `redesign` only, preview https://redesign--cs-portfoliosite.netlify.app. The owner never clicks "Publish deploy" on a branch deploy.
 - **Plan costs:** the legacy Free plan has no credit costs. Still keep pushes to `main` rare.
 - **Source repo:** Cosmos0560/cybersecurity-portfolio (public). Phase 1 left `main` at f0aa6dd, one clean commit. The old YaKuBoVO/cybersecurity-portfolio is **private**.
