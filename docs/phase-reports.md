@@ -239,3 +239,56 @@ Checked with pypdf installed in the session scratchpad (nothing added to the rep
 4. Open LinkedIn yourself and confirm the profile URL works (bots are blocked).
 
 **Manual steps for the owner:** review `git status`, commit and push `redesign` (commands in the session's final report), then check the branch URL.
+
+## Phase 5: owner fixes, Russian and Uzbek pages (2026-12-19, branch `redesign`)
+
+**Start of session:** branch `redesign`, `git status` clean. `/graphify .` run as an incremental update (`graphify update .`, code only): 237 nodes, 357 edges, 26 communities. The 12 changed docs and 3 CV PDFs were not semantically re-extracted (no LLM pass this session); they stay queued for the next full graphify run.
+
+**Step 0: owner fixes** (details: docs/COPY-CHANGES.md "Owner fixes (Phase 5)")
+- A. External links open in a new tab with `rel="noopener noreferrer"` and a hidden, translated "(opens in a new tab)" label (`a11y.newTab`). `mailto:`, CV downloads, anchors and the language switcher unchanged. New test in `scripts/build.test.mjs` (mutation-checked: removing one `target` makes it fail).
+- B. "(entry level)" removed from `hero.role`, `meta.title`, `meta.description` (so also OG), CLAUDE.md §7 and README.md.
+- C. SOC Level 1 row has no date (`date: null`), CLAUDE.md §7 updated.
+
+**Step 1: translations**
+- `locales/ru.json`, `locales/uz.json`: all values translated (0 `TODO(phase4)`); same keys as `en.json`.
+- `data/projects.json`, `data/certifications.json`, `data/ctf.json`: all `ru`/`uz` fields translated. The two learning items whose name contained the English word "path" now have a localized `name` (`{en, ru, uz}`, already allowed by the schema): RU "SOC Analyst (учебный путь)", UZ "SOC Analyst yoʻli"; same for AI Security.
+- Wording for job titles and SOC terms taken from the owner's RU/UZ CVs (text extracted with pypdf installed in the session scratchpad; nothing added to the repo). Facts only from the English locale and data.
+- Uzbek: oʻ/gʻ use U+02BB, tutuq U+02BC, checked by script (45 / 5, 0 plain apostrophes or backticks). Suffixes after Latin product names were phrased without apostrophes ("GitHub orqali", "Credly sahifasidagi").
+- Review file for the owner: `docs/translation-review.md` (EN | RU | UZ per section, 16 ⚠ rows).
+
+**Owner update: new About text** (given during the session, applied before the translations were finished)
+- `locales/en.json`: `about.p1`–`about.p3` replaced with the owner's text word for word; the bold closing line moved to the new key `about.closing` (`src/template.html`: three paragraphs + bold line). Translated into RU and UZ with the same rules. CLAUDE.md §7 About and docs/COPY-CHANGES.md updated.
+- ⚠ P2 names the lab OS (Kali, Windows 10, Windows Server). Until now the site never listed lab hosts, and CLAUDE.md §7 bans hostnames/IPs/versions on the soc-home-lab card. Applied unchanged because it is the owner's own text; flagged in the review file.
+- Layout: About fits at 375 / 768 / 1440 on all three pages, no overflow. Section height 375 px: EN 1012, RU 1148, UZ 1175 px; 1440 px: 649 / 703 / 730 px; line length capped by `.prose` max-width 68ch (729 px).
+
+**CSS** (`site/assets/css/main.css`)
+- `html:lang(uz)`: JetBrains Mono has no ʻ/ʼ, so the mono stack falls back to Inter (already loaded) for those glyphs. Verified on "04 / KOʻNIKMALAR", "06 / TAʼLIM", "HOZIR OʻRGANAYAPMAN" and the CTF badge "230 ta jamoa orasida 19-oʻrin": no missing-glyph boxes.
+- `.stats__label`: `hyphens: auto; overflow-wrap: break-word`. At 375 px the RU label "GPA, кибербезопасность в ITPU" overflowed its column by 5 px; it now hyphenates.
+
+**Checks** (local Node server sending `site/_headers`, `upgrade-insecure-requests` omitted for plain http; built-in browser)
+| Check | Result |
+|---|---|
+| `node --test scripts/` | 26/26 pass (new external-link test included) |
+| `node scripts/build.mjs --check` | pass. TODO(phase4) 0 / TODO(owner) 0 on all three pages, 0 in data notes |
+| `grep -rn "TODO(phase4)" site/ locales/ data/` | 0 hits |
+| `grep -rn "entry level" site/ locales/` | 0 hits |
+| Overflow, `/` `/ru/` `/uz/` at 375 / 768 / 1440 px | pass after the `.stats__label` fix: scrollWidth = clientWidth, no text box outside the viewport on all 9 |
+| Header | one row (73 px) everywhere; at 900 px (narrowest desktop nav) RU and UZ nav fit in one line next to the language switcher |
+| Buttons / badges | wrap cleanly; at 375 px the UZ CV buttons stack one per row |
+| CV order | EN: EN, RU, UZ · RU: RU, EN, UZ · UZ: UZ, EN, RU |
+| External links | 16 per page, all `target="_blank"` + `noopener` + hidden label; `mailto:`, CV, anchors and switcher have no `target` |
+| title / description / OG | translated per page; canonical and hreflang (en, ru, uz, x-default) unchanged and identical on all three pages |
+| Console errors / CSP violations | 0 from the site. The only logged error was my own test iframe blocked by `frame-ancestors 'none'`, which shows the header works |
+| Missing-glyph boxes | none (see CSS above) |
+| Smoke on desktop | works: `smoke.js` loaded after `load`, canvas starts on mouse move (1514×1152) |
+| Forbidden-name grep (`site/ locales/ data/ src/`) | NONE FOUND |
+| Secret scan | CLEAN |
+| SEC1, 985, 2759, 1987, 98.10 in generated HTML | 0 hits |
+
+**Open questions for the owner**
+1. Review every row of `docs/translation-review.md`, starting with the 16 ⚠ rows.
+2. RU page: keep the name in Latin script, or use "Отабек Якубов" as in your RU CV?
+3. CV button label: "Резюме" / "Rezyume", or "CV" in all languages?
+4. Still open from Phase 4: SEC1 in the CVs, "(100%)" for SOC Level 1, LinkedIn URL check in a real browser.
+
+**Manual steps for the owner:** review `git status` (no `graphify-out/` or `.claude/`), commit and push `redesign` (commands in the session's final report), then check https://redesign--cs-portfoliosite.netlify.app, `/ru/` and `/uz/`.

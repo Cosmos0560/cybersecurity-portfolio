@@ -17,14 +17,14 @@
       "issuer": "TryHackMe",
       "detail": {
         "en": "Learning path completed",
-        "ru": "TODO(phase4): Learning path completed",
-        "uz": "TODO(phase4): Learning path completed"
+        "ru": "Учебный путь пройден",
+        "uz": "Oʻquv yoʻli yakunlangan"
       },
-      "date": "2026-12",
+      "date": null,
       "score": null,
       "url": null,
       "visible": true,
-      "note": "Owner statement 2026-12-19: path completed (100%), Dec 2026, no public link. The percentage is not shown (CLAUDE.md §6: no percentages)."
+      "note": "Owner statement 2026-12-19: path completed (100%), no public link. No date is shown (owner decision 2026-12-19, Phase 5). The percentage is not shown (CLAUDE.md §6: no percentages)."
     },
     {
       "id": "thm-cyber-security-101",
@@ -32,8 +32,8 @@
       "issuer": "TryHackMe",
       "detail": {
         "en": "Learning path completed",
-        "ru": "TODO(phase4): Learning path completed",
-        "uz": "TODO(phase4): Learning path completed"
+        "ru": "Учебный путь пройден",
+        "uz": "Oʻquv yoʻli yakunlangan"
       },
       "date": null,
       "score": null,
@@ -45,12 +45,16 @@
   "learning": [
     {
       "id": "htb-soc-analyst",
-      "name": "SOC Analyst path",
+      "name": {
+        "en": "SOC Analyst path",
+        "ru": "SOC Analyst (учебный путь)",
+        "uz": "SOC Analyst yoʻli"
+      },
       "issuer": "Hack The Box Academy",
       "detail": {
         "en": "Working toward CDSA",
-        "ru": "TODO(phase4): Working toward CDSA",
-        "uz": "TODO(phase4): Working toward CDSA"
+        "ru": "Подготовка к CDSA",
+        "uz": "CDSA sari tayyorgarlik"
       },
       "date": null,
       "score": null,
@@ -63,8 +67,8 @@
       "issuer": "Google · Coursera",
       "detail": {
         "en": "5 courses completed",
-        "ru": "TODO(phase4): 5 courses completed",
-        "uz": "TODO(phase4): 5 courses completed"
+        "ru": "Пройдено 5 курсов",
+        "uz": "5 ta kurs yakunlangan"
       },
       "date": null,
       "score": null,
@@ -73,12 +77,16 @@
     },
     {
       "id": "thm-ai-security",
-      "name": "AI Security path",
+      "name": {
+        "en": "AI Security path",
+        "ru": "AI Security (учебный путь)",
+        "uz": "AI Security yoʻli"
+      },
       "issuer": "TryHackMe",
       "detail": {
         "en": "Working toward AI1",
-        "ru": "TODO(phase4): Working toward AI1",
-        "uz": "TODO(phase4): Working toward AI1"
+        "ru": "Подготовка к AI1",
+        "uz": "AI1 sari tayyorgarlik"
       },
       "date": null,
       "score": null,

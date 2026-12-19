@@ -4,8 +4,8 @@
     "name": "mini-siem",
     "tagline": {
       "en": "Self-hosted SIEM for home labs and CTFs: collects and normalizes logs into SQLite, detects with 16 readable YAML rules mapped to MITRE ATT&CK, and raises alerts that cite the events behind them.",
-      "ru": "TODO(phase4): Self-hosted SIEM for home labs and CTFs: collects and normalizes logs into SQLite, detects with 16 readable YAML rules mapped to MITRE ATT&CK, and raises alerts that cite the events behind them.",
-      "uz": "TODO(phase4): Self-hosted SIEM for home labs and CTFs: collects and normalizes logs into SQLite, detects with 16 readable YAML rules mapped to MITRE ATT&CK, and raises alerts that cite the events behind them."
+      "ru": "Self-hosted SIEM для домашних лабораторий и CTF: собирает и нормализует логи в SQLite, обнаруживает угрозы по 16 читаемым YAML-правилам, сопоставленным с MITRE ATT&CK, и создаёт алерты со ссылками на вызвавшие их события.",
+      "uz": "Uy laboratoriyalari va CTF uchun self-hosted SIEM: loglarni yigʻib, normallashtiradi va SQLite bazasiga saqlaydi, MITRE ATT&CK bilan bogʻlangan 16 ta oson oʻqiladigan YAML qoidasi yordamida tahdidlarni aniqlaydi hamda qaysi hodisalarga asoslanganini koʻrsatuvchi alertlar yaratadi."
     },
     "tags": ["Python", "SQLite", "YAML rules", "MITRE ATT&CK"],
     "repoUrl": "https://github.com/Cosmos0560/mini-siem",
@@ -21,8 +21,8 @@
     "name": "soc-log-analyzer",
     "tagline": {
       "en": "Log analyzer for Linux auth.log and Apache/Nginx access logs, built on the Python standard library only: 6 detection rules, including cross-source correlation of web recon followed by SSH activity, with versioned JSON output.",
-      "ru": "TODO(phase4): Log analyzer for Linux auth.log and Apache/Nginx access logs, built on the Python standard library only: 6 detection rules, including cross-source correlation of web recon followed by SSH activity, with versioned JSON output.",
-      "uz": "TODO(phase4): Log analyzer for Linux auth.log and Apache/Nginx access logs, built on the Python standard library only: 6 detection rules, including cross-source correlation of web recon followed by SSH activity, with versioned JSON output."
+      "ru": "Анализатор логов Linux auth.log и журналов доступа Apache/Nginx только на стандартной библиотеке Python: 6 правил обнаружения, включая корреляцию между источниками (веб-разведка с последующей SSH-активностью), и версионированный вывод в JSON.",
+      "uz": "Faqat Python standart kutubxonasi asosida yaratilgan Linux auth.log hamda Apache/Nginx access loglari analizatori: 6 ta aniqlash qoidasi, jumladan veb-razvedkadan keyin SSH faolligi kuzatilgan holatlarni turli manbalar boʻyicha korrelyatsiya qilish, versiyalangan JSON chiqishi."
     },
     "tags": ["Python", "auth.log", "Apache/Nginx", "CodeQL"],
     "repoUrl": "https://github.com/Cosmos0560/soc-log-analyzer",
@@ -39,8 +39,8 @@
     "name": "ai-security-assistant",
     "tagline": {
       "en": "CLI that triages SOC alerts with an LLM, hardened against indirect prompt injection: sanitize → detector → LLM → fail-closed validator. In live runs the defenses cut attack success from 17/60 to 3/60 on qwen3:8b (Ollama) and from 8/60 to 0/60 on Claude Haiku 5.5. 100% test coverage, CI on Python 3.11–3.14.",
-      "ru": "TODO(phase4): CLI that triages SOC alerts with an LLM, hardened against indirect prompt injection: sanitize → detector → LLM → fail-closed validator. In live runs the defenses cut attack success from 17/60 to 3/60 on qwen3:8b (Ollama) and from 8/60 to 0/60 on Claude Haiku 5.5. 100% test coverage, CI on Python 3.11–3.14.",
-      "uz": "TODO(phase4): CLI that triages SOC alerts with an LLM, hardened against indirect prompt injection: sanitize → detector → LLM → fail-closed validator. In live runs the defenses cut attack success from 17/60 to 3/60 on qwen3:8b (Ollama) and from 8/60 to 0/60 on Claude Haiku 5.5. 100% test coverage, CI on Python 3.11–3.14."
+      "ru": "CLI для триажа SOC-алертов с помощью LLM, защищённый от indirect prompt injection: sanitize → detector → LLM → fail-closed validator. В реальных прогонах защита снизила число успешных атак с 17/60 до 3/60 на qwen3:8b (Ollama) и с 8/60 до 0/60 на Claude Haiku 5.5. 100% покрытие тестами, CI на Python 3.11–3.14.",
+      "uz": "SOC alertlarini LLM yordamida triaj qiluvchi CLI, indirect prompt injection hujumlaridan himoyalangan: sanitize → detector → LLM → fail-closed validator. Real sinovlarda himoya muvaffaqiyatli hujumlarni qwen3:8b (Ollama) modelida 17/60 dan 3/60 gacha, Claude Haiku 5.5 modelida 8/60 dan 0/60 gacha kamaytirdi. Testlar bilan 100% qamrov, Python 3.11–3.14 uchun CI."
     },
     "tags": ["Python", "LLM security", "Prompt injection", "Ollama", "Anthropic API"],
     "repoUrl": "https://github.com/Cosmos0560/ai-security-assistant",
@@ -57,8 +57,8 @@
     "name": "web-security-lab",
     "tagline": {
       "en": "Blue-team write-ups for 6 web vulnerability classes (SQL injection, XSS, brute force, IDOR, path traversal, command injection): synthetic logs, Python detectors and Sigma rules, vulnerable vs fixed code, with every fix proven by tests. No runtime dependencies.",
-      "ru": "TODO(phase4): Blue-team write-ups for 6 web vulnerability classes (SQL injection, XSS, brute force, IDOR, path traversal, command injection): synthetic logs, Python detectors and Sigma rules, vulnerable vs fixed code, with every fix proven by tests. No runtime dependencies.",
-      "uz": "TODO(phase4): Blue-team write-ups for 6 web vulnerability classes (SQL injection, XSS, brute force, IDOR, path traversal, command injection): synthetic logs, Python detectors and Sigma rules, vulnerable vs fixed code, with every fix proven by tests. No runtime dependencies."
+      "ru": "Разборы для Blue Team по 6 классам веб-уязвимостей (SQL injection, XSS, brute force, IDOR, path traversal, command injection): синтетические логи, детекторы на Python и правила Sigma, уязвимый и исправленный код, каждое исправление подтверждено тестами. Без runtime-зависимостей.",
+      "uz": "6 turdagi veb-zaifliklar (SQL injection, XSS, brute force, IDOR, path traversal, command injection) boʻyicha Blue Team tahlillari: sintetik loglar, Python detektorlari va Sigma qoidalari, zaif va tuzatilgan kod, har bir tuzatish testlar bilan isbotlangan. Runtime bogʻliqliklari yoʻq."
     },
     "tags": ["Python", "Sigma", "OWASP Top 10", "MITRE ATT&CK"],
     "repoUrl": "https://github.com/Cosmos0560/web-security-lab",
@@ -75,8 +75,8 @@
     "name": "file-integrity-monitor",
     "tagline": {
       "en": "Defensive file integrity monitor: HMAC-signed baselines with rollback protection, TOCTOU-aware hashing, a watch mode and JSONL output for a SIEM. Read-only on everything it monitors.",
-      "ru": "TODO(phase4): Defensive file integrity monitor: HMAC-signed baselines with rollback protection, TOCTOU-aware hashing, a watch mode and JSONL output for a SIEM. Read-only on everything it monitors.",
-      "uz": "TODO(phase4): Defensive file integrity monitor: HMAC-signed baselines with rollback protection, TOCTOU-aware hashing, a watch mode and JSONL output for a SIEM. Read-only on everything it monitors."
+      "ru": "Защитный монитор целостности файлов: эталонные снимки с подписью HMAC и защитой от отката, хеширование с учётом TOCTOU, режим наблюдения и вывод JSONL для SIEM. Отслеживаемые файлы только читает.",
+      "uz": "Himoyaviy fayl yaxlitligi monitori: HMAC bilan imzolangan va orqaga qaytarishdan (rollback) himoyalangan bazaviy holatlar, TOCTOU hisobga olingan xeshlash, kuzatuv rejimi va SIEM uchun JSONL chiqishi. Kuzatilayotgan fayllarni faqat oʻqiydi."
     },
     "tags": ["Python", "HMAC", "FIM", "JSONL"],
     "repoUrl": "https://github.com/Cosmos0560/file-integrity-monitor",
@@ -92,8 +92,8 @@
     "name": "secret-scanner",
     "tagline": {
       "en": "Offline, read-only secret scanner for files and git history: redacted findings, SARIF 2.1.0 and JSONL output for a SIEM, and exit codes a CI job can act on.",
-      "ru": "TODO(phase4): Offline, read-only secret scanner for files and git history: redacted findings, SARIF 2.1.0 and JSONL output for a SIEM, and exit codes a CI job can act on.",
-      "uz": "TODO(phase4): Offline, read-only secret scanner for files and git history: redacted findings, SARIF 2.1.0 and JSONL output for a SIEM, and exit codes a CI job can act on."
+      "ru": "Офлайн-сканер секретов в файлах и истории git, работающий только на чтение: замаскированные находки, вывод SARIF 2.1.0 и JSONL для SIEM и коды возврата, на которые может реагировать CI.",
+      "uz": "Fayllar va git tarixi uchun oflayn, faqat oʻqish rejimida ishlaydigan maxfiy maʼlumotlar (secrets) skaneri: niqoblangan topilmalar, SIEM uchun SARIF 2.1.0 va JSONL chiqishi hamda CI jarayoni ularga qarab harakat qila oladigan chiqish kodlari."
     },
     "tags": ["Python", "Git", "SARIF", "DevSecOps"],
     "repoUrl": "https://github.com/Cosmos0560/secret-scanner",
@@ -109,8 +109,8 @@
     "name": "network-scanner",
     "tagline": {
       "en": "Defensive asyncio TCP connect scanner with a scope policy, banner and TLS fingerprinting, exposure findings and baseline drift, for networks you are authorized to test.",
-      "ru": "TODO(phase4): Defensive asyncio TCP connect scanner with a scope policy, banner and TLS fingerprinting, exposure findings and baseline drift, for networks you are authorized to test.",
-      "uz": "TODO(phase4): Defensive asyncio TCP connect scanner with a scope policy, banner and TLS fingerprinting, exposure findings and baseline drift, for networks you are authorized to test."
+      "ru": "Защитный TCP connect-сканер на asyncio с политикой области сканирования, снятием баннеров и TLS-отпечатков, выявлением открытых сервисов и отклонений от эталона — для сетей, которые вам разрешено тестировать.",
+      "uz": "Himoyaviy asyncio TCP connect skaneri: skanerlash doirasi siyosati, banner va TLS fingerprinting, ochiq xizmatlar boʻyicha topilmalar va bazaviy holatdan ogʻishlarni aniqlash — faqat sinovdan oʻtkazishga ruxsatingiz bor tarmoqlar uchun."
     },
     "tags": ["Python", "asyncio", "TCP/IP", "TLS"],
     "repoUrl": "https://github.com/Cosmos0560/network-scanner",
@@ -126,8 +126,8 @@
     "name": "soc-home-lab",
     "tagline": {
       "en": "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups.",
-      "ru": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups.",
-      "uz": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups."
+      "ru": "Домашняя лаборатория detection-as-code: техники Atomic Red Team → правила Sigma → правила обнаружения в Splunk, Elastic и Wazuh, оформленные как разборы инцидентов.",
+      "uz": "Detection-as-code uy laboratoriyasi: Atomic Red Team texnikalari → Sigma qoidalari → Splunk, Elastic va Wazuh aniqlash qoidalari, hodisa tahlillari sifatida hujjatlashtirilgan."
     },
     "tags": ["Sigma", "Splunk", "Elastic", "Wazuh", "Sysmon", "MITRE ATT&CK", "Atomic Red Team"],
     "repoUrl": null,

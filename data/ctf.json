@@ -5,30 +5,30 @@
     "date": "2026-09-22",
     "time": {
       "en": "10:00–18:00, Tashkent time",
-      "ru": "TODO(phase4): 10:00–18:00, Tashkent time",
-      "uz": "TODO(phase4): 10:00–18:00, Tashkent time"
+      "ru": "10:00–18:00 по ташкентскому времени",
+      "uz": "10:00–18:00, Toshkent vaqti bilan"
     },
     "team": "ONE/\\SHOT (Ustudy IT Academy)",
     "teamSize": 5,
     "role": {
       "en": "Team captain, steganography and forensics",
-      "ru": "TODO(phase4): Team captain, steganography and forensics",
-      "uz": "TODO(phase4): Team captain, steganography and forensics"
+      "ru": "Капитан команды; стеганография и цифровая криминалистика",
+      "uz": "Jamoa sardori; steganografiya va raqamli kriminalistika"
     },
     "result": {
       "en": "19th of 230 teams",
-      "ru": "TODO(phase4): 19th of 230 teams",
-      "uz": "TODO(phase4): 19th of 230 teams"
+      "ru": "19-е место из 230 команд",
+      "uz": "230 ta jamoa orasida 19-oʻrin"
     },
     "challenges": {
       "en": "The team solved 25+ challenges; I solved 10+ myself, mainly steganography, artifact and forensics work, and file analysis.",
-      "ru": "TODO(phase4): The team solved 25+ challenges; I solved 10+ myself, mainly steganography, artifact and forensics work, and file analysis.",
-      "uz": "TODO(phase4): The team solved 25+ challenges; I solved 10+ myself, mainly steganography, artifact and forensics work, and file analysis."
+      "ru": "Команда решила 25+ задач; лично я решил 10+, в основном по стеганографии, анализу артефактов и криминалистике, а также анализу файлов.",
+      "uz": "Jamoa 25+ topshiriqni yechdi; men shaxsan 10+ topshiriqni yechdim, asosan steganografiya, artefaktlar va raqamli kriminalistika hamda fayllar tahlili boʻyicha."
     },
     "summary": {
       "en": "SOC skills in practice: forensics and artifact analysis, teamwork, and working under time pressure.",
-      "ru": "TODO(phase4): SOC skills in practice: forensics and artifact analysis, teamwork, and working under time pressure.",
-      "uz": "TODO(phase4): SOC skills in practice: forensics and artifact analysis, teamwork, and working under time pressure."
+      "ru": "Навыки SOC на практике: криминалистика и анализ артефактов, командная работа и работа в условиях ограниченного времени.",
+      "uz": "SOC koʻnikmalari amalda: raqamli kriminalistika va artefaktlar tahlili, jamoaviy ish va vaqt tanqisligi sharoitida ishlash."
     },
     "visible": true
   }

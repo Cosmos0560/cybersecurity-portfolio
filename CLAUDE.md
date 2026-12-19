@@ -58,7 +58,7 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 
 **Audience and order.** An SOC L1 recruiter must see projects, certifications and the CTF within the first screens. Page order: Hero → Projects → Certifications → CTF → Skills → About → Education → Languages → Get In Touch → Footer.
 
-**Hero.** Otabek Yakubov — SOC Analyst L1 (entry level) · TryHackMe SAL1 certified · Open to SOC / Blue Team junior roles, Tashkent. The SAL1 score 985/1000 stays OFF the site (no public source; owner decision 2026-12-19). Buttons: View projects, Contact, and one "CV · XX · PDF" button per existing CV file.
+**Hero.** Otabek Yakubov — SOC Analyst L1 · TryHackMe SAL1 certified (no "entry level" anywhere: owner decision 2026-12-19, Phase 5) · Open to SOC / Blue Team junior roles, Tashkent. The SAL1 score 985/1000 stays OFF the site (no public source; owner decision 2026-12-19). Buttons: View projects, Contact, and one "CV · XX · PDF" button per existing CV file.
 
 **GitHub inventory** (Cosmos0560, as of 2026-12-19).
 - Public: cybersecurity-portfolio, soc-log-analyzer, web-security-lab, ai-security-assistant, secret-scanner, file-integrity-monitor, network-scanner, mini-siem, telegram-portfolio-bot, intern_ai_assistant.
@@ -78,7 +78,7 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 **Certifications.** Data lives in `data/certifications.json`.
 - Earned, in this order (owner answers 2026-12-19):
   1. TryHackMe Security Analyst Level 1 (SAL1) — 2026-12-08 (Credly) — certificate link. No score on the site.
-  2. TryHackMe SOC Level 1 — learning path completed, Dec 2026 (shown as 2026-12) — no link.
+  2. TryHackMe SOC Level 1 — learning path completed — no date (owner decision 2026-12-19, Phase 5), no link.
   3. TryHackMe Cyber Security 101 — learning path completed — no date, no link. NEVER label it "SEC1" or "certified": the SEC1 exam is not taken yet. How to update it later: docs/ADDING-CONTENT.md section 6.
   Credly profile: https://www.credly.com/users/otabek-yakubov-soc
   SAL1 certificate PDF: https://assets.tryhackme.com/certification-certificate/6b17ddf17b45d31b62a47084.pdf
@@ -101,7 +101,7 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 
 **Languages.** Uzbek native, Russian B1, English B2. Never mention IELTS.
 
-**About.** Facts: Cyber Security student at IT Park University (GPA 5.0/5.0). Hands-on SIEM alert triage (Splunk SPL, Elastic KQL, Wazuh), true/false positive analysis, escalation and incident documentation in my home SOC lab and the TryHackMe SOC Simulator. Style: short and fact-based, like the owner's HTB bio, ending with "Open to SOC / Blue Team junior roles."
+**About** (owner text 2026-12-19, use exactly this; do not add to it). P1: Cyber Security student at IT Park University (AI & Cloud Security, GPA 5.0/5.0) and TryHackMe SAL1 certified; completing the Defensive & Offensive Security program at Ustudy IT Academy. P2: hands-on learning in a VMware home SOC lab (Kali, Windows 10, Windows Server, Wazuh, Splunk, Elastic): Windows Event Logs and Sysmon forwarded to the SIEM, attacks simulated with Atomic Red Team, detections written as code with Sigma; alert triage in Splunk (SPL), Elastic (KQL) and Wazuh (true/false positives, escalation, incident documentation); the same workflow practised in the TryHackMe SOC Simulator and Hack The Box Academy, theory from the Google Cybersecurity Certificate on Coursera. P3: an Active Directory lab (Kerberos, NTLM, GPOs) and Linux/Windows privilege escalation practice, so attacker activity in the logs is familiar. Closing line (bold): "Open to SOC / Blue Team junior roles." The OS names in P2 are the owner's own choice for About only; the soc-home-lab card still never shows hostnames, IPs, versions or screenshots.
 
 **Links.** GitHub https://github.com/Cosmos0560 · LinkedIn https://www.linkedin.com/in/otabek-yakubov-a68007197 (no utm params) · Portfolio https://yakubov.codes · TryHackMe https://tryhackme.com/p/SOCAnalystL2 · Hack The Box (@SOCAnalystL2) https://profile.hackthebox.com/profile/019fb127-c67a-730c-b2f4-bac44bf84b92 (no utm params) · Credly https://www.credly.com/users/otabek-yakubov-soc · Telegram portfolio channel https://t.me/yakubov_portfolio (labs, certificates and course work as proof) · Email yakubov99it@gmail.com · Telegram (personal) @YaKuBoV06_99. No phone number.
 

@@ -226,4 +226,19 @@ describe('real project', () => {
       assert.ok(!/home-soc-lab|wazuh-soc-detection-lab|telegram-portfolio-bot|intern_ai_assistant|cybersec-toolkit|ctf-writeups/.test(p.html));
     }
   });
+
+  test('external links open in a new tab; mailto, CV, anchors and the language switcher do not', () => {
+    for (const p of renderAll()) {
+      const links = [...p.html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+      const external = links.filter((a) => /\shref="https?:\/\//.test(a));
+      assert.ok(external.length > 0, `${p.file}: no external links found`);
+      for (const a of external) {
+        assert.match(a, /\starget="_blank"/, `${p.file}: external link without target="_blank": ${a}`);
+        assert.match(a, /\srel="[^"]*\bnoopener\b[^"]*"/, `${p.file}: external link without rel="noopener": ${a}`);
+      }
+      for (const a of links.filter((x) => !external.includes(x))) {
+        assert.doesNotMatch(a, /\starget=/, `${p.file}: internal, mailto or CV link must not open a new tab: ${a}`);
+      }
+    }
+  });
 });

@@ -2,7 +2,7 @@
 
 Source of my portfolio: [yakubov.codes](https://yakubov.codes)
 
-**Otabek Yakubov**, SOC Analyst L1 (entry level), Tashkent.
+**Otabek Yakubov**, SOC Analyst L1, Tashkent.
 
 ## Stack
 
