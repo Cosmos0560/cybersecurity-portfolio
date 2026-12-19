@@ -1,0 +1,50 @@
+{{! Source of site/thanks/index.html, site/ru/thanks/index.html and site/uz/thanks/index.html: the page the contact form opens
+    when JavaScript is off (the form's action). noindex, no canonical/hreflang, never in the sitemap. Syntax: README.md "Build". }}
+<!DOCTYPE html>
+<html lang="{{$lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{thanks.metaTitle}}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080F">
+<meta name="color-scheme" content="dark">
+{{#each $preloads}}<link rel="preload" href="{{.href}}" as="font" type="font/woff2" crossorigin>
+{{/each}}<link rel="stylesheet" href="{{$root}}assets/css/main.css">
+<noscript><link rel="stylesheet" href="{{$root}}assets/css/nojs.css"></noscript>
+<link rel="icon" href="{{$root}}assets/img/favicon.svg" type="image/svg+xml">
+<script src="{{$root}}assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{a11y.skip}}</a>
+<div class="smoke" aria-hidden="true"><canvas class="smoke__canvas" id="smoke-canvas"></canvas></div>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="{{$home}}">
+      <span class="brand__mark" aria-hidden="true">OY</span>
+      <span class="brand__name">yakubov.codes</span>
+      <span class="sr-only">{{a11y.home}}</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="section container thanks" aria-labelledby="thanks-title">
+  <div class="card card--accent thanks__card">
+    <p class="section-label">{{contact.label}}</p>
+    <h1 class="section-title" id="thanks-title">{{form.successTitle}}</h1>
+    <p class="section-intro">{{form.successText}}</p>
+    <a class="btn btn--primary" href="{{$home}}">{{thanks.back}}</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <p>{{footer.copyright}}</p>
+    <p class="site-footer__motto">{{footer.motto}}</p>
+  </div>
+</footer>
+</body>
+</html>

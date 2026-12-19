@@ -22,6 +22,7 @@
 <noscript><link rel="stylesheet" href="{{$root}}assets/css/nojs.css"></noscript>
 <link rel="icon" href="{{$root}}assets/img/favicon.svg" type="image/svg+xml">
 <script src="{{$root}}assets/js/main.js" defer></script>
+<script src="{{$root}}assets/js/form.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">{{a11y.skip}}</a>
@@ -269,26 +270,49 @@
         <li><a href="https://t.me/YaKuBoV06_99" target="_blank" rel="noopener noreferrer"><span class="contact-links__k">{{contact.telegramPersonal}}</span><span class="contact-links__v">@YaKuBoV06_99</span><span class="sr-only"> {{a11y.newTab}}</span></a></li>
       </ul>
     </div>
-    <form class="contact-form" method="post" aria-labelledby="form-title">
-      <h3 class="contact-form__title" id="form-title">{{form.title}}</h3>
-      <div class="field">
-        <label for="f-name">{{form.name}}</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+    {{! Netlify Forms (docs/FORMS.md). Same form name and fields on every language page; only the labels and the lang value differ.
+        Without JS the browser posts to the action page; with JS, assets/js/form.js posts to "/" and shows the states below. }}
+    <div class="contact__panel">
+      <form class="contact-form" id="contact-form" name="contact" method="POST" action="{{$thanksPath}}" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="form-title" data-msg-required="{{form.errRequired}}" data-msg-email="{{form.errEmail}}" data-msg-short="{{form.errMessageShort}}" data-msg-sending="{{form.sending}}" data-mail-subject="{{form.mailSubject}}">
+        <h3 class="contact-form__title" id="form-title">{{form.title}}</h3>
+        <p class="contact-form__note">{{form.requiredNote}}</p>
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="lang" value="{{$lang}}">
+        <div class="sr-only" aria-hidden="true" tabindex="-1">
+          <label for="f-bot">{{form.botLabel}}</label>
+          <input id="f-bot" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-name">{{form.name}} <span class="field__req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-error">
+          <p class="field__error" id="f-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">{{form.email}} <span class="field__req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" aria-describedby="f-email-error">
+          <p class="field__error" id="f-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-subject">{{form.subject}}</label>
+          <input id="f-subject" name="subject" type="text" autocomplete="off" maxlength="150">
+        </div>
+        <div class="field">
+          <label for="f-message">{{form.message}} <span class="field__req" aria-hidden="true">*</span></label>
+          <textarea id="f-message" name="message" rows="6" autocomplete="off" required minlength="10" maxlength="3000" aria-describedby="f-message-hint f-message-error"></textarea>
+          <p class="field__hint" id="f-message-hint">{{form.messageHint}}</p>
+          <p class="field__error" id="f-message-error"></p>
+        </div>
+        <button class="btn btn--primary contact-form__send" type="submit">{{form.send}}</button>
+        <div class="form-alert" id="form-error" hidden>
+          <p>{{form.errorText}} <a id="form-mailto" href="mailto:yakubov99it@gmail.com">yakubov99it@gmail.com</a></p>
+        </div>
+        <p class="sr-only" id="form-live" role="status" aria-live="polite"></p>
+      </form>
+      <div class="form-success" id="form-success" hidden>
+        <h3 class="contact-form__title" id="form-success-title" tabindex="-1">{{form.successTitle}}</h3>
+        <p>{{form.successText}}</p>
       </div>
-      <div class="field">
-        <label for="f-email">{{form.email}}</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" spellcheck="false">
-      </div>
-      <div class="field">
-        <label for="f-subject">{{form.subject}}</label>
-        <input id="f-subject" name="subject" type="text" autocomplete="off" required maxlength="150">
-      </div>
-      <div class="field">
-        <label for="f-message">{{form.message}}</label>
-        <textarea id="f-message" name="message" rows="6" autocomplete="off" required maxlength="5000"></textarea>
-      </div>
-      <button class="btn btn--primary contact-form__send" type="submit">{{form.send}}</button>
-    </form>
+    </div>
   </div>
 </section>
 

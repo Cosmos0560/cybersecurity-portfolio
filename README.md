@@ -29,7 +29,7 @@ Needs Node 18 or newer (`node -v`). All commands are for Git Bash, from the repo
 ```bash
 node scripts/build.mjs
 ```
-Validates everything and writes the three pages.
+Validates everything and writes the three home pages (`site/index.html`, `site/ru/index.html`, `site/uz/index.html`) and the three contact-form thank-you pages (`site/thanks/`, `site/ru/thanks/`, `site/uz/thanks/`, from `src/thanks.html`). How the form works: [docs/FORMS.md](docs/FORMS.md).
 
 ```bash
 node scripts/build.mjs --check
@@ -43,13 +43,15 @@ Runs the tests.
 
 The build stops with a list of errors if:
 - a locale is missing a key of `en.json`, has an extra key, or uses a list where `en.json` has text (or the other way round);
-- `en.json` has a key the template never uses, or the template uses a key, variable or field that does not exist;
+- `en.json` has a key that neither template uses, or a template uses a key, variable or field that does not exist;
 - a data file breaks its schema (see [docs/ADDING-CONTENT.md](docs/ADDING-CONTENT.md)), for example an unknown `status`, a missing field, a duplicate `id`, a `repoUrl` outside `https://github.com/Cosmos0560/`, or an `"in-progress"` project with a `repoUrl`;
 - data or locales contain a name that must never be on the site (list in `FORBIDDEN_NAMES` in `scripts/build.mjs`).
 
 Never edit the generated pages by hand: `--check` will fail.
 
-### Template syntax (`src/template.html`)
+**Translator notes.** A locale key that starts with `//` (for example `"//ctf.members"` in `ru.json`) is a note: it is never rendered, needs no match in `en.json` and cannot be used in a template. The two notes in `ru.json` explain the Russian plural forms; a test fails if a number changes so that the form no longer fits.
+
+### Template syntax (`src/template.html`, `src/thanks.html`)
 
 | Syntax | Meaning |
 |---|---|
@@ -63,7 +65,7 @@ Never edit the generated pages by hand: `--check` will fail.
 
 Only `visible: true` items reach the page. Projects are sorted by `order`.
 
-**Per-language variables:** `$lang` (en, ru, uz), `$root` (`""` on `/`, `"../"` on `/ru/` and `/uz/`, put in front of every asset path), `$canonical` (absolute page URL), `$ogLocale`, `$langName`, `$releasedCount` (number of visible released projects), `$hasCv`, `$hasEarned`, `$hasLearning`, `$hasCtf`, `$hasProjectsMore`.
+**Per-language variables:** `$lang` (en, ru, uz), `$root` (`""` on `/`, `"../"` on `/ru/` and `/uz/` and `/thanks/`, `"../../"` on `/ru/thanks/` and `/uz/thanks/`; put in front of every asset path), `$home` (link to the page's own home page: `"./"`, or `"../"` on a thank-you page), `$thanksPath` (root-absolute form action: `/thanks/`, `/ru/thanks/`, `/uz/thanks/`), `$canonical` (absolute page URL), `$ogLocale`, `$langName`, `$releasedCount` (number of visible released projects), `$hasCv`, `$hasEarned`, `$hasLearning`, `$hasCtf`, `$hasProjectsMore`.
 **Per-language lists:** `$languages` (switcher: `.code .label .name .href .current`), `$alternates` (hreflang links incl. `x-default`), `$cv` (CV buttons: `.lang .label .name .href`, own language first, only for PDFs that exist in `site/cv/`), `$preloads` (first-screen fonts).
 
 ## Smoke effect

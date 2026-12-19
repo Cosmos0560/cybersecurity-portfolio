@@ -292,3 +292,49 @@ Checked with pypdf installed in the session scratchpad (nothing added to the rep
 4. Still open from Phase 4: SEC1 in the CVs, "(100%)" for SOC Level 1, LinkedIn URL check in a real browser.
 
 **Manual steps for the owner:** review `git status` (no `graphify-out/` or `.claude/`), commit and push `redesign` (commands in the session's final report), then check https://redesign--cs-portfoliosite.netlify.app, `/ru/` and `/uz/`.
+
+## Phase 6: owner answers, Get In Touch form with Netlify Forms (2026-12-19, branch `redesign`)
+
+**Start of session:** branch `redesign`, `git status` clean. `/graphify .` run as an incremental update: 8 code files re-parsed (AST), 16 changed docs and CV PDFs semantically re-extracted (one subagent, cached). Re-extraction replaced 147 old nodes, so the graph shrank from 237 to 227 nodes (351 edges, 25 communities). The shrink guard was overridden for that reason only.
+
+**Step 0: owner answers to the Phase 5 TODOs**
+- Lab OS names in About approved as public. CLAUDE.md §7 now allows generic product/OS names (Kali, Windows 10, Windows Server, Wazuh, Splunk, Elastic); hostnames, IPs, versions and screenshots stay banned.
+- CV label: EN "CV", RU "Резюме", UZ "Rezyume" (already so; recorded in CLAUDE.md §7).
+- /ru/: "Отабек Якубов" in `hero.name` and `meta.title` (so also `<title>`, og:title); logo stays "yakubov.codes". `footer.copyright` left in Latin script, because the answer named only the hero, title and meta (question below).
+- Russian plurals: "инструментов … выпущено" (7) and "участников" (5) are already correct. Added translator notes as `"//hero.statToolsLabel"` and `"//ctf.members"` keys in `locales/ru.json`. The build now treats `//` keys as notes: never rendered, ignored by the key-parity checks, not usable in templates. A new test (`Intl.PluralRules('ru')`) fails if the released count or team size moves to another plural form (mutation-checked: teamSize 3 → fails).
+- Uzbek: `hero.role` is exactly "SOC tahlilchisi (L1) · TryHackMe SAL1 sertifikatlangan"; `meta.description` and `about.p1` use "sertifikatlangan" too. `grep -n "egasi" locales/uz.json site/uz/index.html` → 0 hits (also a test).
+- `docs/translation-review.md`: 6 ⚠ rows marked ✅ (meta.title, hero.name, hero.cvLabel, hero.statToolsLabel, ctf.members, about.p2), the 3 UZ rows updated, and a new table with the 13 new form/thank-you strings for review.
+
+**Step 1: Netlify Forms**
+- `src/template.html`: `<form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">` (action `/ru/thanks/`, `/uz/thanks/` on the other pages), hidden `form-name` and `lang`, honeypot `bot-field` in a `.sr-only`, `aria-hidden`, `tabindex="-1"` box. Fields `name` (required, 100), `email` (required, type=email, named `email` for Reply-To), `subject` (optional, 150), `message` (required, 10–3000). Real labels, visible `*`, "Fields marked * are required.", `aria-describedby` to the hint and error elements. Success and error blocks are static and `hidden`.
+- `src/thanks.html` (new) → `site/thanks/`, `site/ru/thanks/`, `site/uz/thanks/`: same header, fonts, smoke and footer, `noindex`, no canonical/hreflang/OG, link back to the page's own home. `scripts/build.mjs` now renders a list of page templates (`PAGES`), with new variables `$home` and `$thanksPath`. The unused-key check spans both templates. README "Build" documents the new template, the variables and the `//` notes.
+- `site/assets/js/form.js` (new, `defer`, no inline code): validation with translated messages from `data-msg-*`, `aria-invalid`, focus on the first wrong field, live re-check while typing; sending state (button disabled, "Sending…" + CSS spinner, `aria-busy`); `fetch("/")` urlencoded with a 20 s timeout; success replaces the form and focuses its heading; error shows the translated text and a `mailto:` with the subject filled in, keeps the typed text and announces it through a `role="status"` region. No console output, no field values logged.
+- `site/assets/css/main.css`: field note/hint/error styles (error text #FF9B9B, invalid border #FF6B6B), alert, success box, spinner (stopped by the existing reduced-motion rule), thank-you page layout. `.contact__panel` replaces `.contact-form` as the flex column.
+- `docs/FORMS.md` (new): how it works, the Netlify UI steps (labels checked against docs.netlify.com today), the legacy Free limit (100 submissions/site/month; at 100% all sites on the account are paused), spam (Akismet, **Spam submissions** list), the 5-step end-to-end test, the fallback if branch-deploy entries do not appear, and the open question about the visible `subject` field setting the email subject.
+- `_headers` unchanged: `form-action 'self'`, `connect-src 'self'`, no `unsafe-inline`.
+
+**Checks** (local Node server in the session scratchpad: serves `site/` with the `_headers` values, without `upgrade-insecure-requests` on http; mocks Netlify: `POST /` → 200 after 600 ms, or 500 or no answer on demand; `POST /…/thanks/` → 303 to the page; it reports only field names, form-name and lang)
+| Check | Result |
+|---|---|
+| `node --test scripts/` | 34/34 pass. New: form attributes/fields/honeypot/lang/action on all 3 pages (same field list everywhere), thank-you pages noindex + no canonical, no inline script/style/handlers in all 6 pages, Russian plural guard, no "egasi", `//` notes, missing `src/thanks.html` fails. Mutation-checked: removing `data-netlify`, adding a `style=` attribute, teamSize 3 each make one test fail |
+| `node scripts/build.mjs --check` | pass, 6 pages, TODO(phase4) 0 / TODO(owner) 0 |
+| Validation (EN) | empty submit: 3 translated errors, `aria-invalid` on name/email/message, focus on Name, 0 requests. Bad email + 4-character message: the two right messages, focus on Email; errors clear while typing |
+| Sending → success (EN) | button disabled, "Sending…", `aria-busy=true`; then the form is hidden, "Message sent" shown and focused. Body urlencoded with `form-name=contact`, `lang=en`, `bot-field` empty, 7 fields |
+| Error (RU, HTTP 500) | translated error + `mailto:…?subject=TEST%20RU%2001`, button re-enabled, text kept, live region filled, `lang=ru` |
+| Timeout (UZ, no answer) | error after 20 s, mailto with the default subject "yakubov.codes saytidan xabar" |
+| No-JS path (RU) | native `form.submit()` (bypasses form.js) → POST `/ru/thanks/` → Russian thank-you page, `noindex`, styled, back link `/ru/`. JavaScript itself was not switched off in the pane; owner step 4 covers that on Netlify |
+| Keyboard | Tab order Name → Email → Subject → Message → Send; the honeypot is never reached; Enter submits |
+| Labels | every field has `<label for>`; the `*` is `aria-hidden` (the `required` attribute carries "required"). Checked in the accessibility tree, not with a real screen reader |
+| Layout 375 / 768 / 1440 | `/`, `/ru/`, `/uz/` and the thank-you pages: scrollWidth = clientWidth, no element outside the viewport. At 1440 the contact links and the form sit side by side |
+| Console / CSP | 0 CSP violations; the only console error was the intended 500 from the mock |
+| Smoke | `smoke.js` loaded after `load`, canvas starts on mouse move (2138×1350) |
+| Forbidden-name grep (`site/ locales/ data/ src/`) | NONE FOUND |
+| Secret scans (Telegram token pattern, `TELEGRAM\|chatId` in site/, key/token patterns) | CLEAN |
+| `grep -n "egasi" locales/uz.json site/uz/index.html` | 0 hits |
+
+**Open questions for the owner**
+1. RU footer: keep "© 2026 Otabek Yakubov" in Latin, or "© 2026 Отабек Якубов"?
+2. Review the 13 new form strings at the end of `docs/translation-review.md` (RU/UZ).
+3. Still open from Phase 4: SEC1 in the CVs, "(100%)" for SOC Level 1, LinkedIn URL check in a real browser.
+
+**Manual steps for the owner:** see docs/FORMS.md "What you do in the Netlify UI" and "End-to-end test". Commit and push commands are in the session's final report.
