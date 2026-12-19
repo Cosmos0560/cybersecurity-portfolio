@@ -107,3 +107,64 @@
 5. ~~Netlify login email in CLAUDE.md?~~ Removed at the owner's request (2026-12-19). CLAUDE.md now says "owner's Netlify account (email not stored in repo)".
 
 **Manual steps for the owner:** review `git status`, commit and push `redesign` (commands in the session's final report), then check https://redesign--cs-portfoliosite.netlify.app at 375, 768 and 1440 px.
+
+## Phase 3: smoke effect (2026-12-19, branch `redesign`)
+
+**Start of session:** branch `redesign`. `git status` first showed two uncommitted edits from Phase 2 (Netlify email removed from CLAUDE.md and this file). The owner committed and pushed them (`d0c69ab`), and the tree was clean before work started. `/graphify .`: 216 nodes, 333 edges, 24 communities. Its health check flagged 39 dangling-endpoint edges, 3 self-loops and 11 collapsed edges, so the graph is usable but incomplete.
+
+**Changed**
+- Step 0 docs: PLAN.md and CLAUDE.md §10 have the new phase order (3 smoke · 4 English polish, CV, links, owner TODOs · 5 RU + UZ · 6 Get In Touch + Forms · 7 SEO, favicons/OG, final headers, DOMAIN.md · 8 QA and launch). Phase 8 now launches with a **squash merge** of `redesign` into `main`, then deletes `redesign` (commands in PLAN.md).
+- New `site/assets/js/smoke.js`: vanilla port of the reference WebGL fluid simulation (splat → curl → vorticity → divergence → pressure ×20 → gradient subtract → advect velocity → advect dye → display), with one `SMOKE` config object at the top.
+- `site/assets/js/main.js`: adds `smoke.js` after the `load` event, only for `(hover: hover) and (pointer: fine)` without reduced motion. A plain `<script defer>` in the template cost about 300 ms of simulated LCP in Lighthouse, so it was replaced by this loader. The generated HTML is unchanged from Phase 2.
+- `site/assets/css/main.css`: the `.smoke` slot is also `display: none` for reduced motion, `hover: none` and coarse pointers (comment updated).
+- README.md: new "Smoke effect" section (how it works, the config table, how to turn it off). CLAUDE.md §6: smoke facts (colour, loading, no fallback).
+
+**Differences from the reference**
+- The dye is a single density value drawn in one colour. In the shader, opacity is `peakAlpha × min(density, 1)`, with a hard cap of 0.25. In the reference, the dye could saturate to fully opaque and shift toward white.
+- `dyeDissipation` is 1.4 instead of 1.15, so the smoke is mostly gone within 2 s (see the fade times below). Everything else uses the reference values.
+- No WebGL before the first mouse move. The loop really stops when idle or hidden. Textures are freed on resize, and context loss is handled. The reference ran its loop forever.
+
+**Checks** (headless Chrome 159 with the real GPU, ANGLE D3D11, and a local Node server that sends `site/_headers`, `upgrade-insecure-requests` omitted for plain http)
+| Check | Result |
+|---|---|
+| Smoke follows the mouse, 1440 and 768 px, `/` `/ru/` `/uz/` | pass. WebGL2 context only after the first move. Half-faded after 0.4–0.8 s, at 10 % of peak after 1.6–1.9 s, invisible after 2.6–3.0 s |
+| Before the first move | pass. No `getContext` call, canvas still 300×150, 0 frames |
+| Frames while idle (2 s window after the fade) | 0 on all 6 page/width runs |
+| Frames while the tab is hidden (2 s) | 0 (`visibilityState` hidden) |
+| Touch emulation, 375 px (`hover: none`, `pointer: coarse`) | no context, 0 frames, slot `display: none`, and Lighthouse mobile never requests `smoke.js` |
+| `prefers-reduced-motion: reduce`, desktop mouse | no context, 0 frames |
+| WebGL disabled (`--disable-3d-apis`) | silent: 0 errors, 0 frames, links work |
+| Resize while active | canvas 1440×900 → 1200×800. 16 textures made, 8 freed (the old set) |
+| Context lost, then restored | 0 frames while lost, no errors, smoke works again after the next move |
+| DPR / size caps | DPR 2 at 1440×900 → 2160×1350 (1.5×). 3000×1600 @2 → 4096×2184 |
+| Console errors / CSP violations / external requests | 0 / 0 / 0 on every run |
+| Clickable while smoke is active | 0 of the buttons and links in view blocked (14 at 1440 px, 8 at 768 px). Contact section: 0 of 13 fields, buttons and links blocked. A real click focused the Name field and typed into it, and a real click on the "Skills" nav link went to `#skills`. Canvas: `pointer-events: none`, `tabIndex` -1 |
+| `node --test scripts/` | 23/23 pass |
+| `node scripts/build.mjs --check` | pass (EN 0, RU 125, UZ 125 `TODO(phase4)`; 0 `TODO(owner)` rendered) |
+| Forbidden-name grep on `site/` | NONE FOUND |
+| Secret scan (token pattern, TELEGRAM/chatId, key/secret/password assignments in changed files) | CLEAN |
+| No `eval`, `new Function`, blob or worker URLs, `innerHTML` or `console` in our JS | none |
+
+**Contrast over the brightest smoke** (measured pixel: premultiplied RGBA 15, 35, 64, 64, so peak alpha 0.251; composite over #05080F = rgb 18.7, 41.0, 75.2)
+| Text | plain bg | bg + peak smoke | card + peak smoke |
+|---|---|---|---|
+| text #E6ECF5 | 16.87 | 12.22 | 15.35 |
+| heading #F3F6FB | 18.50 | 13.40 | 16.83 |
+| secondary #A3AEC2 | 8.96 | 6.49 | 8.15 |
+| **muted #8F9BB0** (worst) | 7.14 | **5.17** | 6.50 |
+| accent #4DA3FF | 7.63 | 5.53 | 6.94 |
+| section label / eyebrow #8EC5FF | 11.05 | 8.01 | 10.05 |
+| amber-light #F7B955 | 11.47 | 8.31 | 10.44 |
+Buttons are opaque (7.24), and the header (72 % opaque) stays ≥ 6.72 for muted text. Everything ≥ 4.5:1.
+
+**Lighthouse mobile, `/`** (local server, 5 runs each, alternating, median): before (Phase 2 commit) **82** / 100 / 100 / 100; after **81** / 100 / 100 / 100, within 2 points. LCP 1.81 s both. TBT about 700 ms in both versions, even with almost no JS, so this machine was under load. One "before" run scored 96. The absolute score is not representative: re-measure on the branch URL (PageSpeed Insights) before Phase 8.
+
+**Screenshot** (desktop 1440, smoke active), for the owner only and not in the repo: saved in the session scratchpad as `out/phase3-smoke-1440.png`.
+
+**Open questions for the owner**
+1. Colour: #3B8CFF (the reference default, as approved) instead of the accent #4DA3FF. Keep it?
+2. Fade: `dyeDissipation` 1.4 instead of 1.15, to fade within about 2 s. Keep it, or try 1.15 (slower, about 2.5–3 s)?
+3. Lighthouse here was 81–82 because this machine was under load. The Definition of done needs ≥ 90: please run PageSpeed Insights (mobile) on the branch URL after pushing and send me the four scores.
+4. Still open from Phase 2 (for Phase 4): SAL1 985/1000 source, SEC1 date and link, "2759 tests" and "1987 tests / 98.10 %" sources, soc-log-analyzer date 2026-11-16.
+
+**Manual steps for the owner:** review `git status`, commit and push `redesign` (commands in the session's final report), then try the smoke on https://redesign--cs-portfoliosite.netlify.app on your PC (mouse) and phone (no smoke expected).

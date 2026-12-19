@@ -7,13 +7,15 @@ All commands are for Git Bash. Netlify labels were checked against its docs on 2
 |---|---|---|
 | 0 | Audit and plan (done) | none |
 | 1 | Secure migration, site looks identical (done 2026-12-17) | main |
-| 2 | Data model, i18n build, page skeleton, design system, verified English data | redesign |
-| 3 | English copy polish, CV files, full link check, owner TODO answers | redesign |
-| 4 | Russian and Uzbek pages | redesign |
-| 5 | Smoke effect | redesign |
+| 2 | Data model, i18n build, page skeleton, design system, verified English data (done 2026-12-19) | redesign |
+| 3 | Smoke effect | redesign |
+| 4 | English copy polish, CV files, full link check, owner TODO answers | redesign |
+| 5 | Russian and Uzbek pages | redesign |
 | 6 | Get In Touch and Netlify Forms | redesign |
-| 7 | SEO, security headers, DOMAIN.md | redesign |
-| 8 | QA and launch | redesign → main |
+| 7 | SEO, favicons and OG image, final security headers, DOMAIN.md | redesign |
+| 8 | QA and launch: squash-merge into main, then delete `redesign` | redesign → main |
+
+**Order changed 2026-12-19 (owner):** the smoke effect moved forward from Phase 5 to Phase 3. English polish is now Phase 4 and Russian/Uzbek Phase 5. The locale marker `TODO(phase4)` in `ru.json` and `uz.json` keeps its old name for now; it means "translate in the RU/UZ phase" (now Phase 5).
 
 ## Decision: publish only `site/` (approved 2026-12-17)
 
@@ -163,7 +165,19 @@ git commit --allow-empty -m "Trigger branch deploy" && git push
 **Acceptance:** `node --test scripts/` and `node scripts/build.mjs --check` pass. No horizontal scroll at 375, 768 and 1440 px. Full keyboard navigation. No external requests. No CSP errors from our own files. Forbidden-name and secret checks print nothing.
 **You:** commit and push the branch (exact commands in the Phase 2 report), then review the branch URL. Netlify may inject its own toolbar into branch previews, and CSP errors from that are not ours.
 
-## Phase 3: English copy polish
+## Phase 3: smoke effect (moved forward 2026-12-19)
+**Goal:** the approved fluid effect with no performance or readability cost.
+
+**Files:** `site/assets/js/smoke.js`, `site/assets/js/main.js` (loads it after `load`), CSS, README.md "Smoke effect".
+- Port the reference simulation (splat → curl → vorticity → divergence → pressure → gradient subtract → advect velocity → advect dye → display) with its tuning as the start. One config object at the top of smoke.js.
+- No WebGL work before the `load` event AND the first mouse move. Really stop the loop when faded (about 4 s after the last move) or hidden.
+- Free textures on resize, handle WebGL context loss, cap opacity at 0.25, fade within 1–2 s. Blue only.
+- Never start on touch, coarse pointers, reduced motion, or without WebGL half-float render targets. No fallback in that case: plain background.
+
+**Acceptance:** zero animation frames when idle or hidden. Muted text stays ≥ 4.5:1 at peak smoke. Lighthouse performance within 2 points of the page without smoke (Phase 2 state). Content fully usable with WebGL disabled.
+**You:** try it on your own PC and phone, then push.
+
+## Phase 4: English copy polish
 **Goal:** the English page is final.
 
 **Files:** `locales/en.json`, `data/*.json`, template, `site/cv/` (your PDFs).
@@ -175,7 +189,7 @@ git commit --allow-empty -m "Trigger branch deploy" && git push
 **Acceptance:** no `TODO(owner)` left in English, no `[LINK]`, "coming soon" or empty links. All links checked.
 **You:** add the CV PDFs to `site/cv/`. Check them for a phone number, home address and document metadata first, because they become public. Proofread the page, then commit and push.
 
-## Phase 4: Russian and Uzbek
+## Phase 5: Russian and Uzbek
 **Goal:** complete `/ru/` and `/uz/`.
 
 **Files:** `locales/ru.json`, `locales/uz.json`, generated pages, `docs/translation-review.md`.
@@ -184,17 +198,6 @@ git commit --allow-empty -m "Trigger branch deploy" && git push
 
 **Acceptance:** same keys in all locales, no added facts, longer Russian text fits at 375 px, hreflang is reciprocal, own-language CV comes first.
 **You:** review every line of `docs/translation-review.md`. This phase is not done until you approve it.
-
-## Phase 5: smoke effect
-**Goal:** the approved fluid effect with no performance or readability cost.
-
-**Files:** `site/assets/js/smoke.js`, CSS.
-- Start after load and idle, on the first mouse move. Really stop the loop when faded or hidden.
-- Free textures on resize, handle WebGL context loss, cap opacity at 0.25, fade within 1–2 s.
-- Never load on touch, coarse pointers or reduced motion.
-
-**Acceptance:** zero animation frames when idle or hidden. Muted text stays ≥ 4.5:1 at peak smoke. Lighthouse performance within 2 points of Phase 4. Content fully usable with WebGL disabled.
-**You:** try it on your own PC and phone, then push.
 
 ## Phase 6: Get In Touch and Netlify Forms
 **Goal:** a real message arrives in your inbox.
@@ -231,15 +234,28 @@ git commit --allow-empty -m "Trigger branch deploy" && git push
 
 **Claude Code, before merge:** Lighthouse mobile on all three pages (median of 3 runs), link check, 375/768/1440 px, keyboard, contrast, console, secret scan of files and git history, `build.mjs --check`.
 
-**You, when everything passes:**
+**You, when everything passes.** A **squash merge** puts all of `redesign` on `main` as one clean commit, so the branch's history never reaches `main`. Then the branch is deleted.
 ```bash
 git switch main
 ```
 ```bash
-git merge --no-ff redesign -m "Launch redesigned portfolio"
+git pull
+```
+```bash
+git merge --squash redesign
+```
+```bash
+git commit -m "Launch redesigned portfolio"
 ```
 ```bash
 git push
+```
+`-D` is needed because after a squash Git does not see `redesign` as merged:
+```bash
+git branch -D redesign
+```
+```bash
+git push origin --delete redesign
 ```
 
 **After launch:**
@@ -247,6 +263,6 @@ git push
 2. Send one real form message from yakubov.codes and confirm the email arrives.
 3. Add the site to Google Search Console and submit the sitemap.
 4. Update the URL where needed: LinkedIn, GitHub profile, Credly, Telegram, hh.uz.
-5. Turn off the `redesign` branch deploy, so the preview cannot compete in search results.
+5. Turn off the `redesign` branch deploy in Netlify (Branches and deploy contexts), so no preview can come back. The branch itself was deleted above.
 6. After about a week without problems, delete the old Netlify deploys made from the YaKuBoVO repo, because they still contain the dead token. This removes them as rollback targets.
 7. Put a reminder in your calendar for 2027-05-01: renew the domain or move to a cheaper one.

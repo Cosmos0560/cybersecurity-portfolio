@@ -1,4 +1,21 @@
-// Mobile menu: toggle, close on Escape, close on link click. Everything else works without JS.
+// 1) Loads the smoke effect (smoke.js) after the page has loaded, only for mouse users without "reduce motion".
+//    Phones and tablets never download it, and it can never delay the first paint.
+// 2) Mobile menu: toggle, close on Escape, close on link click. Everything else works without JS.
+(() => {
+  'use strict';
+  const self = document.currentScript;
+  if (!self || !window.matchMedia) return;
+  const smokeUrl = new URL('smoke.js', self.src).href;
+  const load = () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const script = document.createElement('script');
+    script.src = smokeUrl;
+    document.head.appendChild(script);
+  };
+  if (document.readyState === 'complete') load();
+  else window.addEventListener('load', load, { once: true });
+})();
+
 (() => {
   'use strict';
   const button = document.querySelector('.menu-toggle');

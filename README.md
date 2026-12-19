@@ -66,6 +66,38 @@ Only `visible: true` items reach the page. Projects are sorted by `order`.
 **Per-language variables:** `$lang` (en, ru, uz), `$root` (`""` on `/`, `"../"` on `/ru/` and `/uz/`, put in front of every asset path), `$canonical` (absolute page URL), `$ogLocale`, `$langName`, `$releasedCount` (number of visible released projects), `$hasCv`, `$hasEarned`, `$hasLearning`, `$hasCtf`, `$hasProjectsMore`.
 **Per-language lists:** `$languages` (switcher: `.code .label .name .href .current`), `$alternates` (hreflang links incl. `x-default`), `$cv` (CV buttons, own language first, only for PDFs that exist in `site/cv/`), `$preloads` (first-screen fonts).
 
+## Smoke effect
+
+The blue smoke behind the page is a small WebGL fluid simulation in `site/assets/js/smoke.js`, ported from the approved design (`docs/design-reference/Main.dc.html`). It appears only while the mouse moves and fades out in about 1–2 seconds.
+
+**How it works**
+- `main.js` adds `smoke.js` after the page has finished loading, and only for a mouse or trackpad (`hover: hover`, `pointer: fine`) without "reduce motion". Phones and tablets never download it.
+- No WebGL is created until the first mouse move. Each move adds a small puff of "dye" and a push of velocity. Every frame runs: splat → curl → vorticity → divergence → pressure (20 iterations) → gradient subtract → advect velocity → advect dye → display.
+- The canvas (`#smoke-canvas`) sits behind all content (`position: fixed`, `z-index: 0`, `pointer-events: none`, `aria-hidden`). It never takes focus or clicks.
+- The animation loop stops completely about 4 s after the last mouse move, and whenever the tab is hidden. It restarts on the next move.
+- On resize it rebuilds its textures and frees the old ones. It survives a lost WebGL context (the browser restores it, and the next move rebuilds the simulation).
+- It switches itself off, without any console message, if: "reduce motion" is on, there is no hover or only a coarse pointer, WebGL or half-float render targets are missing, or anything fails. **There is no fallback**: the page simply has its plain background.
+
+**Tuning:** the `SMOKE` object at the top of `smoke.js`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `color` | `#3B8CFF` | The only hue (the design reference default). Puffs vary in brightness only. |
+| `intensity` | `1` | How much smoke one mouse move adds |
+| `jitter` | `0.3` | Brightness variation per puff (70–130 %) |
+| `peakAlpha` | `0.25` | Maximum opacity anywhere. Text contrast was measured at this value: **do not raise it.** |
+| `radiusPx` | `64` | Puff size in CSS pixels |
+| `dyeDissipation` | `1.4` | How fast the smoke fades (reference 1.15; higher is faster) |
+| `velocityDissipation` | `0.25` | How fast the motion calms down |
+| `curl` | `22` | Swirl strength |
+| `idleStopMs` | `4000` | When the loop stops after the last move |
+
+The other values (pressure, resolutions, DPR cap 1.5, size cap 4096 px) rarely need changing.
+
+**Turn it off**
+- For one visitor: the OS or browser "reduce motion" setting.
+- For everyone: delete the first block in `site/assets/js/main.js` (the one that loads `smoke.js`). The empty canvas stays harmless. To remove it completely, also delete `site/assets/js/smoke.js`, the `.smoke` lines in `site/assets/css/main.css` and the `<div class="smoke">` line in `src/template.html`, then run `node scripts/build.mjs`.
+
 ## Run it locally
 
 ```bash

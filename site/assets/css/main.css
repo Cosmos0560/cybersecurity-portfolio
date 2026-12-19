@@ -141,9 +141,11 @@ main:focus { outline: none; }
 }
 .skip-link:focus { transform: none; color: var(--on-accent); }
 
-/* Smoke slot for Phase 5: behind all content, never interactive. */
+/* Smoke canvas (smoke.js, Phase 3): behind all content, never interactive. */
 .smoke { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .smoke__canvas { display: block; width: 100%; height: 100%; }
+/* smoke.js never starts here; hiding the slot too keeps it from ever painting. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) { .smoke { display: none; } }
 .site-header, main, .site-footer { position: relative; z-index: 1; }
 
 /* ---------- Header ---------- */

@@ -44,11 +44,12 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - **Fonts:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels, code). **Decided:** Space Grotesk is used only for Latin headings (EN, UZ). Russian (Cyrillic) headings use Inter.
 - Numbered mono section labels ("01 / DETECTION STACK"). Brand is the "OY" monogram. No personal photo anywhere.
 - **Never:** gradient washes, emoji icons, glitch/typewriter/fake hacking animations, skill bars, "coming soon" placeholders, custom cursor, percentages/XP/rank/streaks.
-- **Smoke:** blue WebGL fluid that appears ONLY while the cursor moves and fades within about 1–2 s. Behind content, `pointer-events: none`.
-  - Lazy-init after load/idle. Pause when the tab is hidden and when idle.
-  - Disabled on touch/coarse pointers and prefers-reduced-motion.
-  - If WebGL or half-float is unavailable: subtle CSS/Canvas2D glow or nothing.
-  - Cap smoke opacity at 0.25 so text stays AA. Must not cost Lighthouse points.
+- **Smoke** (`site/assets/js/smoke.js`, built in Phase 3): blue WebGL fluid that appears ONLY while the cursor moves and fades within about 1–2 s. Behind content, `pointer-events: none`. Tuning lives in the `SMOKE` object at the top of the file; how-to in README.md "Smoke effect".
+  - Colour #3B8CFF (the reference default), one hue, brightness jitter only.
+  - `main.js` adds `smoke.js` only after the `load` event and only for `(hover: hover) and (pointer: fine)` without reduced motion, so phones never download it. No WebGL work before the first mouse move. The loop stops completely about 4 s after the last move and while the tab is hidden.
+  - Off on touch/coarse pointers, `hover: none` and prefers-reduced-motion.
+  - If WebGL or half-float render targets are unavailable: nothing, plain background (decided 2026-12-19, no Canvas2D fallback).
+  - Opacity is capped at 0.25 in the shader so text stays AA. Must not cost Lighthouse points.
 - Subtle SOC touches are OK, e.g. the `triage.playbook` card. Any sample detection is labelled "example".
 - **Must add:** a full "Get In Touch" section with contact links on the left and a working form on the right (Name, Email, Subject, Message, Send).
 
@@ -124,6 +125,10 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 4. Stop.
 
 From Phase 2 on, work goes to the `redesign` branch, reviewed at https://redesign--cs-portfoliosite.netlify.app. Production main changes only at the final merge.
+
+**Phase order (changed by the owner 2026-12-19):** 3 smoke effect · 4 English copy polish, CV files, full link check, owner TODO answers · 5 Russian + Uzbek pages · 6 Get In Touch + Netlify Forms · 7 SEO, favicons/OG, final security headers, DOMAIN.md · 8 QA and launch. Details: PLAN.md.
+
+**Launch merge:** `redesign` goes into `main` as a **squash merge** (one clean commit on `main`), then the `redesign` branch is deleted, so its history never reaches `main`. The owner runs it (commands in PLAN.md, Phase 8).
 
 ## 11. Definition of done
 - Lighthouse mobile ≥ 90 in all four categories on /, /ru/ and /uz/. Old-site baseline: 93 / 95 / 100 / 100.
