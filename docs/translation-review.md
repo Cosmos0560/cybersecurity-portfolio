@@ -240,3 +240,14 @@ Shown under the form, in its error and success states, and on the thank-you page
 | `form.mailSubject` | Message from yakubov.codes | Сообщение с yakubov.codes | yakubov.codes saytidan xabar | |
 | `thanks.metaTitle` | Message sent — Otabek Yakubov | Сообщение отправлено — Отабек Якубов | Xabar yuborildi — Otabek Yakubov | |
 | `thanks.back` | Back to the home page | Вернуться на главную | Bosh sahifaga qaytish | |
+
+## Phase 7: social preview alt text and the 404 page (new strings, please review)
+
+`meta.ogImageAlt` is the alt text of the social preview image (`og:image:alt`, `twitter:image:alt`). It describes the image, whose text is English in all languages, so the quoted part stays English. The `notFound.*` texts appear side by side on the one trilingual page `site/404.html`.
+
+| key | EN | RU | UZ | ⚠ note |
+|---|---|---|---|---|
+| `meta.ogImageAlt` | OY monogram with the text: Otabek Yakubov, SOC Analyst L1 · TryHackMe SAL1 certified, yakubov.codes | Монограмма OY и текст: Otabek Yakubov, SOC Analyst L1 · TryHackMe SAL1 certified, yakubov.codes | OY monogrammasi va matn: Otabek Yakubov, SOC Analyst L1 · TryHackMe SAL1 certified, yakubov.codes | The image text is English on purpose (one image for all pages) |
+| `notFound.title` | Page not found | Страница не найдена | Sahifa topilmadi | |
+| `notFound.text` | This page does not exist or has moved. | Эта страница не существует или была перемещена. | Bunday sahifa mavjud emas yoki u koʻchirilgan. | |
+| `notFound.link` | Go to the home page | Перейти на главную | Bosh sahifaga oʻtish | |

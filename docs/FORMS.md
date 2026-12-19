@@ -13,7 +13,7 @@ Netlify labels below were checked against docs.netlify.com on 2026-12-19 (pages:
 - Fields: `name` (required, max 100), `email` (required, `type=email`; the name `email` makes Netlify set **Reply-To** to the sender), `subject` (optional, max 150), `message` (required, 10–3000 characters). Every field has a real `<label>`; required ones show a `*` and the note "Fields marked * are required."
 - At deploy Netlify scans the HTML, registers the form `contact` with these fields, strips `data-netlify` / `netlify-honeypot` and keeps the hidden `form-name`. All three pages post the same field names (a test checks this), so one form collects all languages.
 
-**Without JavaScript:** the browser checks the `required`, `type=email`, `minlength` and `maxlength` rules itself and posts the form to its `action`. Netlify stores the entry and shows the thank-you page in the same language (`site/thanks/`, `site/ru/thanks/`, `site/uz/thanks/`, built from `src/thanks.html`). Those pages have `<meta name="robots" content="noindex">` and no canonical/hreflang; they must never be added to `sitemap.xml` (Phase 7).
+**Without JavaScript:** the browser checks the `required`, `type=email`, `minlength` and `maxlength` rules itself and posts the form to its `action`. Netlify stores the entry and shows the thank-you page in the same language (`site/thanks/`, `site/ru/thanks/`, `site/uz/thanks/`, built from `src/thanks.html`). Those pages have `<meta name="robots" content="noindex">` and no canonical/hreflang; they are not in `sitemap.xml` (a test checks this), and `robots.txt` does not block them, so crawlers can see the `noindex`.
 
 **With JavaScript** (`site/assets/js/form.js`, loaded with `defer`, no inline code):
 1. Validation with translated messages (texts come from `data-msg-*` attributes on the form, so the JS file holds no text). Errors appear under the field, linked with `aria-describedby`; the field gets `aria-invalid="true"` and the first wrong field gets focus. Messages update while typing.
@@ -23,7 +23,9 @@ Netlify labels below were checked against docs.netlify.com on 2026-12-19 (pages:
 5. **Error** (offline, timeout, any non-2xx answer): a translated message and a `mailto:yakubov99it@gmail.com` link with the subject filled in (the visitor's subject, or "Message from yakubov.codes"). The typed text stays in the form, and a `role="status"` region announces the error.
 6. Field values are never written to the console.
 
-**CSP** (`site/_headers`, unchanged): `script-src 'self'`, `connect-src 'self'` (the POST goes to the same site), `form-action 'self'` (the no-JS post goes to `/thanks/` on the same site), no `unsafe-inline`.
+**CSP** (`site/_headers`, all headers explained in [SECURITY-HEADERS.md](SECURITY-HEADERS.md)): `script-src 'self'`, `connect-src 'self'` (the POST goes to the same site), `form-action 'self'` (the no-JS post goes to `/thanks/` on the same site), no `unsafe-inline`.
+
+**Focus after success:** the success heading has `tabindex="-1"` and gets focus by script, so screen readers announce it. Keyboard users see the focus ring. After a mouse or touch submit, `form.js` adds `is-pointer-focus` to the heading and `main.css` hides the ring, because some browsers treat any script focus as `:focus-visible` (Phase 7 fix).
 
 ## Limits and spam
 

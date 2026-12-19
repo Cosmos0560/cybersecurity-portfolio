@@ -135,6 +135,12 @@ The hero shows one "CV · EN · PDF" button per file that exists in `site/cv/`, 
 
 To replace a CV, overwrite the file with the same name and rebuild (the build only checks that the file exists). Before committing a new CV, check it for a phone number, a home address and its document properties (Title, Author, Creator, Producer), because it becomes public.
 
+## 8. Sitemap date, social image and icons
+
+- **Sitemap `<lastmod>`:** after a real content change on the pages (a new project, certificate, text), set `SITEMAP_LASTMOD` in `scripts/build.mjs` to today's date (`YYYY-MM-DD`) and rebuild. `site/sitemap.xml` is generated: never edit it by hand.
+- **Social preview image** (`site/assets/img/og.png`, 1200×630): edit `src/og/og.html`, render it again with the command at the top of that file, and save it under a **new name** (e.g. `og-2.png`), because images are cached for a year. Then set `OG_IMAGE.path` in `scripts/build.mjs` and rebuild. If the text on the image changes, update `meta.ogImageAlt` in all three locales.
+- **Icons** (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`): generated from `site/assets/img/favicon.svg` and `src/icons/apple-touch-icon.svg` by `node src/icons/render-icons.mjs` (needs Chrome or Edge). Same caching rule: rename the PNGs after a design change and update their links.
+
 ## Page texts
 
-Texts that are not in `data/` live in `locales/en.json`, `ru.json` and `uz.json`. All three must have exactly the same keys. When you add a key to `en.json`, add it to `ru.json` and `uz.json` too (as `"TODO(phase4): …"` until it is translated) and use it in `src/template.html`, or the build fails.
+Texts that are not in `data/` live in `locales/en.json`, `ru.json` and `uz.json`. All three must have exactly the same keys. When you add a key to `en.json`, add it to `ru.json` and `uz.json` too (as `"TODO(phase4): …"` until it is translated) and use it in `src/template.html` (or `src/thanks.html`, `src/404.html`), or the build fails.

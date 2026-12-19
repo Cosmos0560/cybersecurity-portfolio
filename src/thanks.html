@@ -12,7 +12,10 @@
 {{#each $preloads}}<link rel="preload" href="{{.href}}" as="font" type="font/woff2" crossorigin>
 {{/each}}<link rel="stylesheet" href="{{$root}}assets/css/main.css">
 <noscript><link rel="stylesheet" href="{{$root}}assets/css/nojs.css"></noscript>
+<link rel="icon" href="{{$root}}favicon.ico" sizes="32x32">
 <link rel="icon" href="{{$root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{$root}}apple-touch-icon.png">
+<link rel="manifest" href="{{$root}}site.webmanifest">
 <script src="{{$root}}assets/js/main.js" defer></script>
 </head>
 <body>

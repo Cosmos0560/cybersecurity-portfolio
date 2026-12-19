@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Source of site/apple-touch-icon.png (180×180). Full-bleed square: iOS rounds the corners itself.
+       Same "OY" monogram as site/assets/img/favicon.svg, slightly smaller so it keeps a margin. -->
+  <rect width="64" height="64" fill="#05080F"/>
+  <g transform="translate(32 32) scale(0.8) translate(-32 -32)" fill="none" stroke="#8EC5FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="22" cy="32" rx="9" ry="13"/>
+    <path d="M37 19l7.5 13L52 19M44.5 32v13"/>
+  </g>
+</svg>

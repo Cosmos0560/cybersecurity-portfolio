@@ -1,0 +1,60 @@
+{{! Source of site/404.html: the page Netlify shows (with status 404) for any URL that does not exist, at any depth.
+    One trilingual page (EN / RU / UZ), so it is rendered once. Every path is root-absolute ($root is "/"), CLAUDE.md §5.
+    noindex, no canonical/hreflang, never in the sitemap. Texts: notFound.* in locales/*.json. Syntax: README.md "Build". }}
+<!DOCTYPE html>
+<html lang="{{$lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · {{notFound.title}} · yakubov.codes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080F">
+<meta name="color-scheme" content="dark">
+{{#each $preloads}}<link rel="preload" href="{{.href}}" as="font" type="font/woff2" crossorigin>
+{{/each}}<link rel="stylesheet" href="{{$root}}assets/css/main.css">
+<noscript><link rel="stylesheet" href="{{$root}}assets/css/nojs.css"></noscript>
+<link rel="icon" href="{{$root}}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{$root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{$root}}apple-touch-icon.png">
+<link rel="manifest" href="{{$root}}site.webmanifest">
+<script src="{{$root}}assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{a11y.skip}}</a>
+<div class="smoke" aria-hidden="true"><canvas class="smoke__canvas" id="smoke-canvas"></canvas></div>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="{{$home}}">
+      <span class="brand__mark" aria-hidden="true">OY</span>
+      <span class="brand__name">yakubov.codes</span>
+      <span class="sr-only">{{a11y.home}}</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="section container not-found" aria-labelledby="not-found-title">
+  <div class="card card--accent not-found__card">
+    <p class="section-label">HTTP 404</p>
+    <h1 class="not-found__code" id="not-found-title">404</h1>
+    <ul class="not-found__list" role="list">
+      {{#each $notFound}}<li class="not-found__item" lang="{{.lang}}">
+        <h2 class="not-found__title">{{.title}}</h2>
+        <p class="not-found__text">{{.text}}</p>
+        <a class="btn btn--secondary" href="{{.href}}" hreflang="{{.lang}}">{{.link}}</a>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <p>{{footer.copyright}}</p>
+    <p class="site-footer__motto">{{footer.motto}}</p>
+  </div>
+</footer>
+</body>
+</html>

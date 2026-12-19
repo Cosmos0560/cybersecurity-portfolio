@@ -1,6 +1,7 @@
 {
   "meta.title": "Otabek Yakubov — SOC tahlilchisi (L1), Toshkent",
   "meta.description": "Toshkentdagi SOC tahlilchisi (L1), TryHackMe SAL1 sertifikatlangan. Tahdidlarni aniqlash va axborot xavfsizligi uchun ochiq manbali vositalar, sertifikatlar, CTF natijalari va aloqa maʼlumotlari.",
+  "meta.ogImageAlt": "OY monogrammasi va matn: Otabek Yakubov, SOC Analyst L1 · TryHackMe SAL1 certified, yakubov.codes",
   "a11y.skip": "Asosiy mazmunga oʻtish",
   "a11y.home": "Bosh sahifa",
   "a11y.mainNav": "Asosiy menyu",
@@ -147,6 +148,9 @@
   "form.mailSubject": "yakubov.codes saytidan xabar",
   "thanks.metaTitle": "Xabar yuborildi — Otabek Yakubov",
   "thanks.back": "Bosh sahifaga qaytish",
+  "notFound.title": "Sahifa topilmadi",
+  "notFound.text": "Bunday sahifa mavjud emas yoki u koʻchirilgan.",
+  "notFound.link": "Bosh sahifaga oʻtish",
   "footer.copyright": "© 2026 Otabek Yakubov",
   "footer.motto": "triaj · tekshirish · hisobot"
 }

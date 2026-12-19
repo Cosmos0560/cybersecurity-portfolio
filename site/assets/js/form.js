@@ -24,6 +24,13 @@
   // Our own messages replace the browser's native bubbles.
   form.noValidate = true;
 
+  // How the visitor last interacted with the form. After a mouse or touch submit, the success heading gets focus
+  // (for screen readers) without a visible ring, because some browsers treat any script focus as :focus-visible.
+  // After a keyboard submit (Enter, or Space on the button) the ring stays.
+  let pointerSubmit = false;
+  form.addEventListener('pointerdown', () => { pointerSubmit = true; }, true);
+  form.addEventListener('keydown', () => { pointerSubmit = false; }, true);
+
   const problemOf = (el) => {
     const value = el.value.trim();
     if (el.required && value === '') return msg.msgRequired;
@@ -74,6 +81,8 @@
   const showSuccess = () => {
     form.hidden = true;
     success.hidden = false;
+    successTitle.classList.toggle('is-pointer-focus', pointerSubmit);
+    successTitle.addEventListener('blur', () => successTitle.classList.remove('is-pointer-focus'), { once: true });
     successTitle.focus();
   };
 

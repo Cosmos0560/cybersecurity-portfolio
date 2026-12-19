@@ -1,6 +1,7 @@
 {
   "meta.title": "Отабек Якубов — аналитик SOC (L1), Ташкент",
   "meta.description": "Аналитик SOC (L1) в Ташкенте, сертифицирован TryHackMe SAL1. Open-source инструменты для обнаружения угроз и информационной безопасности, сертификаты, результаты CTF и контакты.",
+  "meta.ogImageAlt": "Монограмма OY и текст: Otabek Yakubov, SOC Analyst L1 · TryHackMe SAL1 certified, yakubov.codes",
   "a11y.skip": "Перейти к содержимому",
   "a11y.home": "Главная",
   "a11y.mainNav": "Основное меню",
@@ -149,6 +150,9 @@
   "form.mailSubject": "Сообщение с yakubov.codes",
   "thanks.metaTitle": "Сообщение отправлено — Отабек Якубов",
   "thanks.back": "Вернуться на главную",
+  "notFound.title": "Страница не найдена",
+  "notFound.text": "Эта страница не существует или была перемещена.",
+  "notFound.link": "Перейти на главную",
   "footer.copyright": "© 2026 Otabek Yakubov",
   "footer.motto": "триаж · расследование · отчёт"
 }

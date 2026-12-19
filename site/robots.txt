@@ -1,0 +1,6 @@
+# yakubov.codes: every page may be crawled. The thank-you and 404 pages are not blocked here on purpose:
+# they carry <meta name="robots" content="noindex">, which crawlers can only see if they may fetch the page.
+User-agent: *
+Allow: /
+
+Sitemap: https://yakubov.codes/sitemap.xml

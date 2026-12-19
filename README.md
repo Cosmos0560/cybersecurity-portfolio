@@ -13,12 +13,13 @@ The three language pages are generated locally by a small Node script (zero depe
 
 | Path | Contents |
 |---|---|
-| `site/` | The website. This is the only folder that gets published. `site/index.html`, `site/ru/index.html` and `site/uz/index.html` are **generated**. |
-| `src/template.html` | The one page template for all languages |
+| `site/` | The website. This is the only folder that gets published. The home pages (`site/index.html`, `site/ru/index.html`, `site/uz/index.html`), the thank-you pages, `site/404.html` and `site/sitemap.xml` are **generated**. Hand-written: `_headers` ([docs/SECURITY-HEADERS.md](docs/SECURITY-HEADERS.md)), `robots.txt`, `site.webmanifest`, assets. |
+| `src/template.html` | The one page template for all languages. `src/thanks.html`: contact-form thank-you page. `src/404.html`: the trilingual 404 page |
+| `src/og/`, `src/icons/` | Editable sources of the social preview image and the icons (not published; how to render them: [docs/ADDING-CONTENT.md](docs/ADDING-CONTENT.md) section 8) |
 | `locales/` | `en.json`, `ru.json`, `uz.json`: every text on the page, by key |
 | `data/` | `projects.json`, `certifications.json`, `ctf.json`: the content lists ([docs/ADDING-CONTENT.md](docs/ADDING-CONTENT.md)) |
 | `scripts/` | `build.mjs` (the build) and `build.test.mjs` (its tests) |
-| `docs/` | Audit, facts check, phase reports, how-tos and the design reference |
+| `docs/` | Audit, facts check, phase reports, how-tos, the design reference, [DOMAIN.md](docs/DOMAIN.md) (domain, DNS, HTTPS, renewal) and [SECURITY-HEADERS.md](docs/SECURITY-HEADERS.md) |
 | `CLAUDE.md`, `PLAN.md` | Project notes and the redesign plan |
 | `netlify.toml` | Netlify settings |
 
@@ -29,7 +30,7 @@ Needs Node 18 or newer (`node -v`). All commands are for Git Bash, from the repo
 ```bash
 node scripts/build.mjs
 ```
-Validates everything and writes the three home pages (`site/index.html`, `site/ru/index.html`, `site/uz/index.html`) and the three contact-form thank-you pages (`site/thanks/`, `site/ru/thanks/`, `site/uz/thanks/`, from `src/thanks.html`). How the form works: [docs/FORMS.md](docs/FORMS.md).
+Validates everything and writes the three home pages (`site/index.html`, `site/ru/index.html`, `site/uz/index.html`) and the three contact-form thank-you pages (`site/thanks/`, `site/ru/thanks/`, `site/uz/thanks/`, from `src/thanks.html`), the trilingual `site/404.html` (from `src/404.html`, rendered once, all paths root-absolute) and `site/sitemap.xml` (the three home pages with hreflang alternates; `<lastmod>` is `SITEMAP_LASTMOD` in `scripts/build.mjs`). How the form works: [docs/FORMS.md](docs/FORMS.md).
 
 ```bash
 node scripts/build.mjs --check
@@ -51,13 +52,14 @@ Never edit the generated pages by hand: `--check` will fail.
 
 **Translator notes.** A locale key that starts with `//` (for example `"//ctf.members"` in `ru.json`) is a note: it is never rendered, needs no match in `en.json` and cannot be used in a template. The two notes in `ru.json` explain the Russian plural forms; a test fails if a number changes so that the form no longer fits.
 
-### Template syntax (`src/template.html`, `src/thanks.html`)
+### Template syntax (`src/template.html`, `src/thanks.html`, `src/404.html`)
 
 | Syntax | Meaning |
 |---|---|
 | `{{nav.projects}}` | Text from the current locale file, HTML-escaped. Every `{{…}}` output is escaped, so `<script>` becomes `&lt;script&gt;`. |
 | `{{$lang}}` | A per-language variable (below) |
-| `{{#each projects.featured}} … {{/each}}` | Repeat for every item of a list. Lists: `projects.featured`, `projects.more`, `certs.earned`, `certs.learning`, `ctf`, any locale key whose value is a list (e.g. `skills.siem`), and the variables `$languages`, `$alternates`, `$cv`, `$preloads`. |
+| `{{@personLd}}` | A value written as JSON, not HTML-escaped (`<` becomes `\u003c`). Only for the `<script type="application/ld+json">` block; the only value is `@personLd` (schema.org Person built by `personLd()` in `scripts/build.mjs`). |
+| `{{#each projects.featured}} … {{/each}}` | Repeat for every item of a list. Lists: `projects.featured`, `projects.more`, `certs.earned`, `certs.learning`, `ctf`, any locale key whose value is a list (e.g. `skills.siem`), and the variables `$languages`, `$alternates`, `$ogAlternates`, `$cv`, `$preloads`, `$notFound`. |
 | `{{.name}}` | A field of the current item. Localized fields (`{"en":…,"ru":…,"uz":…}`) give the current language. |
 | `{{.}}` | The current item of a list of strings (e.g. inside `{{#each .tags}}`) |
 | `{{#if .repoUrl}} … {{else}} … {{/if}}` | Only if the value is set (not null, false, empty text or an empty list). `{{#unless X}}` is the opposite. |
@@ -65,8 +67,8 @@ Never edit the generated pages by hand: `--check` will fail.
 
 Only `visible: true` items reach the page. Projects are sorted by `order`.
 
-**Per-language variables:** `$lang` (en, ru, uz), `$root` (`""` on `/`, `"../"` on `/ru/` and `/uz/` and `/thanks/`, `"../../"` on `/ru/thanks/` and `/uz/thanks/`; put in front of every asset path), `$home` (link to the page's own home page: `"./"`, or `"../"` on a thank-you page), `$thanksPath` (root-absolute form action: `/thanks/`, `/ru/thanks/`, `/uz/thanks/`), `$canonical` (absolute page URL), `$ogLocale`, `$langName`, `$releasedCount` (number of visible released projects), `$hasCv`, `$hasEarned`, `$hasLearning`, `$hasCtf`, `$hasProjectsMore`.
-**Per-language lists:** `$languages` (switcher: `.code .label .name .href .current`), `$alternates` (hreflang links incl. `x-default`), `$cv` (CV buttons: `.lang .label .name .href`, own language first, only for PDFs that exist in `site/cv/`), `$preloads` (first-screen fonts).
+**Per-language variables:** `$lang` (en, ru, uz), `$root` (`"/"` on the 404 page, `""` on `/`, `"../"` on `/ru/` and `/uz/` and `/thanks/`, `"../../"` on `/ru/thanks/` and `/uz/thanks/`; put in front of every asset path), `$home` (link to the page's own home page: `"./"`, or `"../"` on a thank-you page), `$thanksPath` (root-absolute form action: `/thanks/`, `/ru/thanks/`, `/uz/thanks/`), `$canonical` (absolute page URL), `$ogLocale`, `$ogImage` (absolute URL of the social image), `$ogImageWidth`, `$ogImageHeight`, `$langName`, `$releasedCount` (number of visible released projects), `$hasCv`, `$hasEarned`, `$hasLearning`, `$hasCtf`, `$hasProjectsMore`.
+**Per-language lists:** `$languages` (switcher: `.code .label .name .href .current`), `$alternates` (hreflang links incl. `x-default`), `$cv` (CV buttons: `.lang .label .name .href`, own language first, only for PDFs that exist in `site/cv/`), `$preloads` (first-screen fonts), `$ogAlternates` (`.locale`: the two other og:locale values), `$notFound` (404 page only: one entry per language with `.lang .href .title .text .link`, from the `notFound.*` keys of all three locales).
 
 ## Smoke effect
 
@@ -107,4 +109,4 @@ python -m http.server 8000 -d site
 ```
 
 Then open http://localhost:8000, http://localhost:8000/ru/ and http://localhost:8000/uz/.
-This server does not send the headers in `site/_headers`; Netlify does.
+This server does not send the headers in `site/_headers` and shows no 404 page; Netlify does both.

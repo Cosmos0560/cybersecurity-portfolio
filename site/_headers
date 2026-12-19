@@ -1,7 +1,21 @@
-# Netlify response headers (docs.netlify.com: "Custom headers"). Applies to every path.
-# No 'unsafe-inline': all CSS and JS are files in assets/.
+# Netlify response headers (docs.netlify.com: "Custom headers"). Every header and why: docs/SECURITY-HEADERS.md.
+# No 'unsafe-inline' or 'unsafe-eval': all CSS and JS are files in assets/. The JSON-LD block is data, never executed.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Long cache only for fonts and images. HTML, CSS and JS keep Netlify's default (always revalidate),
+# because their file names have no content hash. A changed image or font must get a new file name.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+/apple-touch-icon.png
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,6 +1,7 @@
 {
   "meta.title": "Otabek Yakubov — SOC Analyst L1, Tashkent",
   "meta.description": "SOC Analyst L1 in Tashkent, TryHackMe SAL1 certified. Open-source detection and security tools, certifications, CTF results and contact details.",
+  "meta.ogImageAlt": "OY monogram with the text: Otabek Yakubov, SOC Analyst L1 · TryHackMe SAL1 certified, yakubov.codes",
   "a11y.skip": "Skip to content",
   "a11y.home": "Home",
   "a11y.mainNav": "Main",
@@ -116,6 +117,9 @@
   "form.mailSubject": "Message from yakubov.codes",
   "thanks.metaTitle": "Message sent — Otabek Yakubov",
   "thanks.back": "Back to the home page",
+  "notFound.title": "Page not found",
+  "notFound.text": "This page does not exist or has moved.",
+  "notFound.link": "Go to the home page",
   "footer.copyright": "© 2026 Otabek Yakubov",
   "footer.motto": "triage · investigate · report"
 }
