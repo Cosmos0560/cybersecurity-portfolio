@@ -32,7 +32,7 @@
     "featured": true,
     "visible": true,
     "order": 2,
-    "note": "Release tag created 2026-11-15 19:06 UTC = 2026-11-16 Tashkent time (docs/FACTS-CHECK.md)."
+    "note": "Release tag created 2026-11-15 19:06 UTC = 2026-11-16 Tashkent time, confirmed by the owner 2026-12-19 (docs/FACTS-CHECK.md)."
   },
   {
     "id": "ai-security-assistant",
@@ -50,7 +50,7 @@
     "featured": true,
     "visible": true,
     "order": 3,
-    "note": "TODO(owner): the test count (2759) is not in the README or the v1.1.0 release notes, so it is left out. Describe v1.1.0 only."
+    "note": "Test count stays off the site (owner decision 2026-12-19). Describe v1.1.0 only."
   },
   {
     "id": "web-security-lab",
@@ -68,7 +68,7 @@
     "featured": true,
     "visible": true,
     "order": 4,
-    "note": "TODO(owner): 1987 tests and 98.10% branch coverage are not in the README or the v1.0.0 release notes, so they are left out."
+    "note": "Test count and branch coverage stay off the site (owner decision 2026-12-19)."
   },
   {
     "id": "file-integrity-monitor",
@@ -125,9 +125,9 @@
     "id": "soc-home-lab",
     "name": "soc-home-lab",
     "tagline": {
-      "en": "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups.",
-      "ru": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups.",
-      "uz": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups."
+      "en": "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups.",
+      "ru": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups.",
+      "uz": "TODO(phase4): Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups."
     },
     "tags": ["Sigma", "Splunk", "Elastic", "Wazuh", "Sysmon", "MITRE ATT&CK", "Atomic Red Team"],
     "repoUrl": null,

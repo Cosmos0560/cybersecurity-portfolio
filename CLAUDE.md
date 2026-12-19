@@ -45,7 +45,7 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - Numbered mono section labels ("01 / DETECTION STACK"). Brand is the "OY" monogram. No personal photo anywhere.
 - **Never:** gradient washes, emoji icons, glitch/typewriter/fake hacking animations, skill bars, "coming soon" placeholders, custom cursor, percentages/XP/rank/streaks.
 - **Smoke** (`site/assets/js/smoke.js`, built in Phase 3): blue WebGL fluid that appears ONLY while the cursor moves and fades within about 1–2 s. Behind content, `pointer-events: none`. Tuning lives in the `SMOKE` object at the top of the file; how-to in README.md "Smoke effect".
-  - Colour #3B8CFF (the reference default), one hue, brightness jitter only.
+  - Colour #3B8CFF (the reference default), one hue, brightness jitter only. `dyeDissipation` 1.4. Both confirmed by the owner 2026-12-19.
   - `main.js` adds `smoke.js` only after the `load` event and only for `(hover: hover) and (pointer: fine)` without reduced motion, so phones never download it. No WebGL work before the first mouse move. The loop stops completely about 4 s after the last move and while the tab is hidden.
   - Off on touch/coarse pointers, `hover: none` and prefers-reduced-motion.
   - If WebGL or half-float render targets are unavailable: nothing, plain background (decided 2026-12-19, no Canvas2D fallback).
@@ -53,12 +53,12 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - Subtle SOC touches are OK, e.g. the `triage.playbook` card. Any sample detection is labelled "example".
 - **Must add:** a full "Get In Touch" section with contact links on the left and a working form on the right (Name, Email, Subject, Message, Send).
 
-## 7. Content: the source of truth (updated 2026-12-19)
+## 7. Content: the source of truth (updated 2026-12-19, owner answers from Phase 4 included)
 **Golden rule:** the site shows ONLY things that are ready and public, plus exactly one in-progress project (soc-home-lab). Everything else is added later, one by one, when the owner says so. Never invent. A missing fact becomes `TODO(owner): …` plus a question to the owner. Translate for RU/UZ, never extend.
 
 **Audience and order.** An SOC L1 recruiter must see projects, certifications and the CTF within the first screens. Page order: Hero → Projects → Certifications → CTF → Skills → About → Education → Languages → Get In Touch → Footer.
 
-**Hero.** Otabek Yakubov — SOC Analyst L1 (entry level) · TryHackMe SAL1 certified · Open to SOC / Blue Team junior roles, Tashkent. Show "985/1000" only if a TryHackMe or Credly source confirms the score; otherwise leave it out and keep it as a TODO (status: docs/FACTS-CHECK.md). Buttons: View projects, Download CV, Contact.
+**Hero.** Otabek Yakubov — SOC Analyst L1 (entry level) · TryHackMe SAL1 certified · Open to SOC / Blue Team junior roles, Tashkent. The SAL1 score 985/1000 stays OFF the site (no public source; owner decision 2026-12-19). Buttons: View projects, Contact, and one "CV · XX · PDF" button per existing CV file.
 
 **GitHub inventory** (Cosmos0560, as of 2026-12-19).
 - Public: cybersecurity-portfolio, soc-log-analyzer, web-security-lab, ai-security-assistant, secret-scanner, file-integrity-monitor, network-scanner, mini-siem, telegram-portfolio-bot, intern_ai_assistant.
@@ -68,21 +68,24 @@ Windows, VS Code, Git Bash. **Every command is bash, never PowerShell.** Claude 
 - Featured, in this order:
   1. mini-siem — v1.0.0 (2026-10-06). Detection rules mapped to MITRE ATT&CK (exact count: README, see FACTS-CHECK).
   2. soc-log-analyzer — v1.0.0, CI and CodeQL (status checked through the API). Detection rules incl. cross-source correlation (exact count: README).
-  3. ai-security-assistant — v1.1.0 (2026-11-26). CLI that triages SOC alerts with an LLM, hardened against (indirect) prompt injection. Pipeline: sanitize → detector → LLM → validator (fail closed). Mock provider, optional Anthropic Claude Haiku and local Ollama (qwen3:8b), named exactly as the README does. Attack success: qwen3:8b 17/60 → 3/60, Haiku 8/60 → 0/60. 2759 tests, 100% coverage, CI Python 3.11–3.14. Describe ONLY v1.1.0, never a later version.
-  4. web-security-lab — v1.0.0 (2026-11-28). Blue-team write-ups for 6 vulnerability classes (SQLi, XSS, brute force, IDOR, path traversal, command injection), Python detectors and Sigma rules, 0 runtime dependencies, 1987 tests, 98.10% branch coverage.
+  3. ai-security-assistant — v1.1.0 (2026-11-26). CLI that triages SOC alerts with an LLM, hardened against (indirect) prompt injection. Pipeline: sanitize → detector → LLM → validator (fail closed). Mock provider, optional Anthropic Claude Haiku and local Ollama (qwen3:8b), named exactly as the README does. Attack success: qwen3:8b 17/60 → 3/60, Haiku 8/60 → 0/60. 100% coverage, CI Python 3.11–3.14. The test count stays OFF the site (owner decision 2026-12-19). Describe ONLY v1.1.0, never a later version.
+  4. web-security-lab — v1.0.0 (2026-11-28). Blue-team write-ups for 6 vulnerability classes (SQLi, XSS, brute force, IDOR, path traversal, command injection), Python detectors and Sigma rules, 0 runtime dependencies. Test count and branch coverage stay OFF the site (owner decision 2026-12-19).
 - More projects: 5. file-integrity-monitor — v1.0.0 (2026-10-12). 6. secret-scanner — v1.0.0 (2026-11-11). 7. network-scanner — v1.0.0 (2026-10-08).
-- **The ONE in-progress card: soc-home-lab.** The repo is PRIVATE → `repoUrl: null`, no link, no "View on GitHub", only an "In progress" badge. Text (EN): "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident writeups." Tags: Sigma, Splunk, Elastic, Wazuh, Sysmon, MITRE ATT&CK, Atomic Red Team. Never show hostnames, IPs, versions, screenshots, technique counts or release dates for it.
+- **The ONE in-progress card: soc-home-lab.** The repo is PRIVATE → `repoUrl: null`, no link, no "View on GitHub", only an "In progress" badge. Text (EN): "Detection-as-code home lab: Atomic Red Team techniques → Sigma rules → Splunk, Elastic and Wazuh detections, documented as incident write-ups." Tags: Sigma, Splunk, Elastic, Wazuh, Sysmon, MITRE ATT&CK, Atomic Red Team. Never show hostnames, IPs, versions, screenshots, technique counts or release dates for it.
 - **NEVER on the site** (not in data, HTML, links or text): cybersec-toolkit, ctf-writeups, web-security-lab v1.1, any ai-security-assistant version after v1.1.0, home-soc-lab (deleted), wazuh-soc-detection-lab (private), telegram-portfolio-bot, intern_ai_assistant, any private repo link, internal hostnames/IPs/paths, lab screenshots.
 - Never show a placeholder card, and never claim a release or passing CI without checking.
 
 **Certifications.** Data lives in `data/certifications.json`.
-- Earned: TryHackMe SAL1 (Credly confirms issue date 2026-12-08; score 985/1000 only if a source confirms it). TryHackMe Cyber Security 101 (SEC1): date and link only if TryHackMe or Credly confirms them (the owner said Oct 2026).
+- Earned, in this order (owner answers 2026-12-19):
+  1. TryHackMe Security Analyst Level 1 (SAL1) — 2026-12-08 (Credly) — certificate link. No score on the site.
+  2. TryHackMe SOC Level 1 — learning path completed, Dec 2026 (shown as 2026-12) — no link.
+  3. TryHackMe Cyber Security 101 — learning path completed — no date, no link. NEVER label it "SEC1" or "certified": the SEC1 exam is not taken yet. How to update it later: docs/ADDING-CONTENT.md section 6.
   Credly profile: https://www.credly.com/users/otabek-yakubov-soc
   SAL1 certificate PDF: https://assets.tryhackme.com/certification-certificate/6b17ddf17b45d31b62a47084.pdf
-- Currently learning (separate block, NO percentages/XP/rank/streaks): HTB Academy — SOC Analyst path (toward CDSA). Google Cybersecurity Professional Certificate (Coursera) — 4 courses completed, 5th in progress (no total, no percentage). TryHackMe — AI Security path (toward AI1). Never call CDSA or AI1 "earned".
+- Currently learning (separate block, NO percentages/XP/rank/streaks): HTB Academy — SOC Analyst path (toward CDSA). Google Cybersecurity Professional Certificate (Coursera) — 5 courses completed (no total, no percentage). TryHackMe — AI Security path (toward AI1). Never call CDSA or AI1 "earned".
 - The old beginner courses are removed. Do not include them anywhere.
 
-**CTF** (one card, `data/ctf.json`). CyberKent 4.0 Red Team Qualifier — 2026-09-22, 10:00–18:00 (Tashkent time). Team ONE/\SHOT, 5 members. Role: captain, steganography/forensics. Result: 19th of 230 teams. 8 challenges (6 fully solved, 2 partially), mainly steganography, artifact/forensics and file analysis. Framed for SOC L1: forensics, artifact analysis, teamwork, working under time pressure. Never: estimated score, teammates' nicknames, unsolved challenges. CyberHack CTF is NOT on the site until the owner gives details.
+**CTF** (one card, `data/ctf.json`). CyberKent 4.0 Red Team Qualifier — 2026-09-22, 10:00–18:00 (Tashkent time). Team ONE/\SHOT (Ustudy IT Academy), 5 members. Role: team captain, steganography/forensics. Result: 19th of 230 teams. The team solved 25+ challenges; the owner solved 10+ personally, mainly steganography, artifact/forensics and file analysis (owner answer 2026-12-19). Framed for SOC L1: forensics, artifact analysis, teamwork, working under time pressure. Never: estimated score, teammates' nicknames, unsolved challenges. CyberHack CTF is NOT on the site until the owner gives details.
 
 **Education.**
 - IT Park University (ITPU), Tashkent — Bachelor's in Cyber Security (AI & Cloud Security), 2025–2029 (expected), 2nd year, GPA 5.0/5.0.

@@ -72,6 +72,9 @@ const isNonEmptyString = (v) => typeof v === 'string' && v.trim() !== '';
 const isLocalized = (v) => isObj(v) && LANG_CODES.every((c) => isNonEmptyString(v[c])) && Object.keys(v).length === LANG_CODES.length;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isIsoDate = (v) => typeof v === 'string' && ISO_DATE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
+// Month precision (YYYY-MM) for certificates whose source gives only a month, e.g. "Dec 2026".
+const isIsoMonth = (v) => typeof v === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+const isCertDate = (v) => isIsoDate(v) || isIsoMonth(v);
 
 function readJson(file, errors) {
   try {
@@ -131,7 +134,7 @@ export function validateLocales(locales) {
 // data schema
 
 const PROJECT_FIELDS = ['id', 'name', 'tagline', 'tags', 'repoUrl', 'version', 'releaseDate', 'status', 'featured', 'visible', 'order'];
-const EARNED_FIELDS = ['id', 'name', 'issuer', 'date', 'score', 'url', 'visible'];
+const EARNED_FIELDS = ['id', 'name', 'issuer', 'detail', 'date', 'score', 'url', 'visible'];
 const LEARNING_FIELDS = ['id', 'name', 'issuer', 'detail', 'date', 'score', 'url', 'visible'];
 const CTF_FIELDS = ['id', 'name', 'date', 'time', 'team', 'teamSize', 'role', 'result', 'challenges', 'summary', 'visible'];
 const OPTIONAL_FIELDS = ['note']; // internal, never rendered
@@ -211,10 +214,11 @@ export function validateCertifications(certs) {
       if (!checkFields(c, fields, where, errors)) return;
       if (!textOrLocalized(c.name)) errors.push(`${where}: "name" must be a string or have en, ru and uz`);
       if (!textOrLocalized(c.issuer)) errors.push(`${where}: "issuer" must be a string or have en, ru and uz`);
-      if (!nullOr(c.date, isIsoDate)) errors.push(`${where}: "date" must be null or YYYY-MM-DD`);
+      if (!nullOr(c.date, isCertDate)) errors.push(`${where}: "date" must be null, YYYY-MM-DD or YYYY-MM`);
       if (!nullOr(c.score, isNonEmptyString)) errors.push(`${where}: "score" must be null or a string`);
       if (!nullOr(c.url, isHttps)) errors.push(`${where}: "url" must be null or an https:// URL`);
       if (typeof c.visible !== 'boolean') errors.push(`${where}: "visible" must be true or false`);
+      if (group === 'earned' && 'detail' in c && !nullOr(c.detail, isLocalized)) errors.push(`${where}: "detail" must be null or have non-empty en, ru and uz`);
       if (group === 'learning') {
         if (!isLocalized(c.detail)) errors.push(`${where}: "detail" must have non-empty en, ru and uz`);
         if (c.score !== null) errors.push(`${where}: "learning" items never show a score or percentage`);
@@ -311,7 +315,7 @@ const PROJECT_VIEW = { id: 1, name: 1, tagline: 1, tags: LIST, repoUrl: 1, repoL
 const COLLECTIONS = {
   'projects.featured': PROJECT_VIEW,
   'projects.more': PROJECT_VIEW,
-  'certs.earned': { id: 1, name: 1, issuer: 1, date: 1, score: 1, url: 1 },
+  'certs.earned': { id: 1, name: 1, issuer: 1, detail: 1, date: 1, score: 1, url: 1 },
   'certs.learning': { id: 1, name: 1, issuer: 1, detail: 1 },
   ctf: { id: 1, name: 1, date: 1, time: 1, team: 1, teamSize: 1, role: 1, result: 1, challenges: 1, summary: 1 },
 };
@@ -319,7 +323,7 @@ const VARS = ['lang', 'root', 'canonical', 'ogLocale', 'langName', 'releasedCoun
 const VAR_LISTS = {
   languages: { code: 1, label: 1, name: 1, href: 1, current: 1 },
   alternates: { hreflang: 1, href: 1 },
-  cv: { lang: 1, label: 1, href: 1 },
+  cv: { lang: 1, label: 1, name: 1, href: 1 },
   preloads: { href: 1 },
 };
 
@@ -461,8 +465,8 @@ export function buildContext({ locale, strings, data, root }) {
   const projects = data.projects.filter(visible).sort(byOrder);
   const cv = [lang, ...LANG_CODES.filter((c) => c !== lang)]
     .filter((c) => existsSync(join(root, 'site', 'cv', CV_FILES[c])))
-    .map((c) => ({ lang: c, label: c.toUpperCase(), href: `${prefix}cv/${CV_FILES[c]}` }));
-  const earned = data.certifications.earned.filter(visible).map((c) => ({ id: c.id, name: pick(c.name, lang), issuer: pick(c.issuer, lang), date: c.date, score: c.score, url: c.url }));
+    .map((c) => ({ lang: c, label: c.toUpperCase(), name: LOCALES.find((l) => l.code === c).name, href: `${prefix}cv/${CV_FILES[c]}` }));
+  const earned = data.certifications.earned.filter(visible).map((c) => ({ id: c.id, name: pick(c.name, lang), issuer: pick(c.issuer, lang), detail: c.detail ? c.detail[lang] : null, date: c.date, score: c.score, url: c.url }));
   const learning = data.certifications.learning.filter(visible).map((c) => ({ id: c.id, name: pick(c.name, lang), issuer: pick(c.issuer, lang), detail: c.detail[lang] }));
   const ctf = data.ctf.filter(visible).map((c) => ({
     id: c.id, name: c.name, date: c.date, time: c.time[lang], team: c.team, teamSize: c.teamSize,

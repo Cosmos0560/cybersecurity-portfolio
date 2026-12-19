@@ -67,9 +67,12 @@
     <p class="hero__lead">{{hero.lead}}</p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="#projects">{{hero.ctaProjects}}</a>
-      {{#each $cv}}<a class="btn btn--secondary" href="{{.href}}" hreflang="{{.lang}}" type="application/pdf" download>{{hero.ctaCv}} <span class="btn__tag">{{.label}}</span></a>
-      {{/each}}<a class="btn btn--ghost" href="#contact">{{hero.ctaContact}}</a>
+      <a class="btn btn--ghost" href="#contact">{{hero.ctaContact}}</a>
     </div>
+    {{#if $hasCv}}<ul class="hero__cv" role="list">
+      {{#each $cv}}<li><a class="btn btn--secondary btn--cv" href="{{.href}}" hreflang="{{.lang}}" type="application/pdf" download>{{hero.cvLabel}} · <span class="btn__tag">{{.label}}</span> · PDF<span class="sr-only"> — {{hero.ctaCv}}, <span lang="{{.lang}}">{{.name}}</span></span></a></li>
+      {{/each}}
+    </ul>{{/if}}
     <dl class="stats">
       <div class="stats__item"><dt class="stats__label">{{hero.statCertLabel}}</dt><dd class="stats__value">SAL1</dd></div>
       <div class="stats__item"><dt class="stats__label">{{hero.statToolsLabel}}</dt><dd class="stats__value">{{$releasedCount}}</dd></div>
@@ -153,7 +156,7 @@
         {{#each certs.earned}}<li class="row">
           <div>
             <p class="row__title">{{.name}}</p>
-            <p class="row__sub">{{.issuer}}{{#if .date}} · <time datetime="{{.date}}">{{.date}}</time>{{/if}}{{#if .score}} · {{.score}}{{/if}}</p>
+            <p class="row__sub">{{.issuer}}{{#if .detail}} · {{.detail}}{{/if}}{{#if .date}} · <time datetime="{{.date}}">{{.date}}</time>{{/if}}{{#if .score}} · {{.score}}{{/if}}</p>
           </div>
           {{#if .url}}<a class="ext-link row__link" href="{{.url}}">{{certs.view}}<svg class="ext-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13"/></svg></a>{{/if}}
         </li>

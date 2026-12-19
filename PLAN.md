@@ -232,7 +232,7 @@ git commit --allow-empty -m "Trigger branch deploy" && git push
 ## Phase 8: QA and launch
 **Goal:** go live and confirm the definition of done.
 
-**Claude Code, before merge:** Lighthouse mobile on all three pages (median of 3 runs), link check, 375/768/1440 px, keyboard, contrast, console, secret scan of files and git history, `build.mjs --check`.
+**Claude Code, before merge:** Lighthouse mobile on all three pages (median of 3 runs), PageSpeed Insights scores from the owner for the branch URL (deferred here from Phase 3/4 on 2026-12-19), re-check of `yakubov.codes/ru/` and `/uz/` (404 until launch, see docs/LINKS.md), link check, 375/768/1440 px, keyboard, contrast, console, secret scan of files and git history, `build.mjs --check`.
 
 **You, when everything passes.** A **squash merge** puts all of `redesign` on `main` as one clean commit, so the branch's history never reaches `main`. Then the branch is deleted.
 ```bash

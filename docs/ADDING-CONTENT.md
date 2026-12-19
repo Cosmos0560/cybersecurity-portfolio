@@ -82,6 +82,7 @@ Add an object to `"earned"` in `data/certifications.json`:
   "id": "issuer-short-name",
   "name": "Full certificate name",
   "issuer": "Issuer",
+  "detail": null,
   "date": "2027-02-01",
   "score": null,
   "url": "https://public-verification-link",
@@ -89,22 +90,50 @@ Add an object to `"earned"` in `data/certifications.json`:
 }
 ```
 
-- `date` (`YYYY-MM-DD`), `score` and `url` may be `null`. A null value is simply not shown.
+- `date` is `YYYY-MM-DD`, or `YYYY-MM` when the source gives only a month (e.g. `"2026-12"` for Dec 2026).
+- `detail` is an optional short line after the issuer, e.g. a completed learning path: `{"en": "Learning path completed", "ru": "TODO(phase4): Learning path completed", "uz": "TODO(phase4): Learning path completed"}`. Use `null` for a normal certificate.
+- `date`, `detail`, `score` and `url` may be `null`. A null value is simply not shown.
 - Set `score` (e.g. `"985/1000"`) only if the certificate PDF or the badge page shows it.
 - `url` must start with `https://`.
 
 ## 4. Move an item from "learning" to "earned"
 
 1. Cut the object out of `"learning"` and paste it into `"earned"`.
-2. Delete its `"detail"` field (earned items have no detail).
+2. Set its `"detail"` to `null` (or keep a short localized line, see section 3).
 3. Fill `date` and `url` from the certificate or the badge page, and `score` only if a source shows it.
 4. Rebuild and check.
 
-Example: the HTB CDSA exam is passed → in `"earned"` add `{"id": "htb-cdsa", "name": "Certified Defensive Security Analyst (CDSA)", "issuer": "Hack The Box", "date": "…", "score": null, "url": "…", "visible": true}`, and remove or keep the `htb-soc-analyst` learning item as you prefer.
+Example: the HTB CDSA exam is passed → in `"earned"` add `{"id": "htb-cdsa", "name": "Certified Defensive Security Analyst (CDSA)", "issuer": "Hack The Box", "detail": null, "date": "…", "score": null, "url": "…", "visible": true}`, and remove or keep the `htb-soc-analyst` learning item as you prefer.
 
 ## 5. Hide something without deleting it
 
 Set `"visible": false`. Hidden items are not rendered at all (not even in the HTML source).
+
+## 6. After passing the SEC1 exam: update Cyber Security 101
+
+Today the site shows "Cyber Security 101 · Learning path completed" with no date and no link, because the SEC1 exam is not taken yet. Never write "SEC1" or "certified" before the certificate exists.
+
+When TryHackMe issues the SEC1 certificate:
+
+1. Open the certificate (TryHackMe → your profile → Certificates, or the PDF link in the email) and note the issue date and the public certificate URL (it starts with `https://`). If Credly lists it, use the Credly date.
+2. In `data/certifications.json`, find the object with `"id": "thm-cyber-security-101"` and change only these fields:
+   ```json
+   "name": "Cyber Security 101 (SEC1)",
+   "detail": null,
+   "date": "YYYY-MM-DD",
+   "url": "https://…the public certificate link…",
+   ```
+   Leave `"score": null` unless the certificate itself shows a score. Update or delete the `note` line.
+3. Keep it as the third item in `"earned"` (after SAL1 and SOC Level 1), unless you want a different order.
+4. Rebuild and check (top of this file). In the browser, the row must read "Cyber Security 101 (SEC1) · TryHackMe · <date>" with a "Certificate" link that opens the right PDF.
+5. Record the source in docs/FACTS-CHECK.md (Certifications table).
+
+## 7. CV files
+
+The hero shows one "CV · EN · PDF" button per file that exists in `site/cv/`, with the page's own language first (EN page: EN, RU, UZ; RU page: RU, EN, UZ; UZ page: UZ, EN, RU). The names must be exactly:
+`Yakubov_Otabek_SOC_Analyst_L1_EN.pdf`, `Yakubov_Otabek_SOC_Analyst_L1_RU.pdf`, `Yakubov_Otabek_SOC_Analyst_L1_UZ.pdf`.
+
+To replace a CV, overwrite the file with the same name and rebuild (the build only checks that the file exists). Before committing a new CV, check it for a phone number, a home address and its document properties (Title, Author, Creator, Producer), because it becomes public.
 
 ## Page texts
 

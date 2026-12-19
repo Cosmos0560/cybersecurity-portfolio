@@ -64,7 +64,7 @@ Never edit the generated pages by hand: `--check` will fail.
 Only `visible: true` items reach the page. Projects are sorted by `order`.
 
 **Per-language variables:** `$lang` (en, ru, uz), `$root` (`""` on `/`, `"../"` on `/ru/` and `/uz/`, put in front of every asset path), `$canonical` (absolute page URL), `$ogLocale`, `$langName`, `$releasedCount` (number of visible released projects), `$hasCv`, `$hasEarned`, `$hasLearning`, `$hasCtf`, `$hasProjectsMore`.
-**Per-language lists:** `$languages` (switcher: `.code .label .name .href .current`), `$alternates` (hreflang links incl. `x-default`), `$cv` (CV buttons, own language first, only for PDFs that exist in `site/cv/`), `$preloads` (first-screen fonts).
+**Per-language lists:** `$languages` (switcher: `.code .label .name .href .current`), `$alternates` (hreflang links incl. `x-default`), `$cv` (CV buttons: `.lang .label .name .href`, own language first, only for PDFs that exist in `site/cv/`), `$preloads` (first-screen fonts).
 
 ## Smoke effect
 

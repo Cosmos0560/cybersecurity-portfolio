@@ -4,21 +4,42 @@
       "id": "thm-sal1",
       "name": "Security Analyst Level 1 (SAL1)",
       "issuer": "TryHackMe",
+      "detail": null,
       "date": "2026-12-08",
       "score": null,
       "url": "https://assets.tryhackme.com/certification-certificate/6b17ddf17b45d31b62a47084.pdf",
       "visible": true,
-      "note": "TODO(owner): the score 985/1000 is not on the certificate PDF or Credly. Give a public source to show it."
+      "note": "Score 985/1000 stays off the site: no public source shows it (owner decision 2026-12-19)."
     },
     {
-      "id": "thm-sec1",
-      "name": "Cyber Security 101 (SEC1)",
+      "id": "thm-soc-level-1",
+      "name": "SOC Level 1",
       "issuer": "TryHackMe",
+      "detail": {
+        "en": "Learning path completed",
+        "ru": "TODO(phase4): Learning path completed",
+        "uz": "TODO(phase4): Learning path completed"
+      },
+      "date": "2026-12",
+      "score": null,
+      "url": null,
+      "visible": true,
+      "note": "Owner statement 2026-12-19: path completed (100%), Dec 2026, no public link. The percentage is not shown (CLAUDE.md §6: no percentages)."
+    },
+    {
+      "id": "thm-cyber-security-101",
+      "name": "Cyber Security 101",
+      "issuer": "TryHackMe",
+      "detail": {
+        "en": "Learning path completed",
+        "ru": "TODO(phase4): Learning path completed",
+        "uz": "TODO(phase4): Learning path completed"
+      },
       "date": null,
       "score": null,
       "url": null,
       "visible": true,
-      "note": "TODO(owner): date (owner said Oct 2026) and a public link are not confirmed by TryHackMe or Credly yet."
+      "note": "Learning path only. The SEC1 exam is not taken yet: never label it SEC1 or certified. After the exam see docs/ADDING-CONTENT.md section 6."
     }
   ],
   "learning": [
@@ -41,9 +62,9 @@
       "name": "Google Cybersecurity Professional Certificate",
       "issuer": "Google · Coursera",
       "detail": {
-        "en": "4 courses completed, 5th in progress",
-        "ru": "TODO(phase4): 4 courses completed, 5th in progress",
-        "uz": "TODO(phase4): 4 courses completed, 5th in progress"
+        "en": "5 courses completed",
+        "ru": "TODO(phase4): 5 courses completed",
+        "uz": "TODO(phase4): 5 courses completed"
       },
       "date": null,
       "score": null,

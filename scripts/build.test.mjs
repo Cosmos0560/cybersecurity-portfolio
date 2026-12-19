@@ -23,9 +23,10 @@ const TEMPLATE = [
   '<html lang="{{$lang}}"><title>{{title}}</title>',
   '{{#each projects.featured}}<article id="{{.id}}">{{.name}} {{.tagline}}{{#if .repoUrl}}<a href="{{.repoUrl}}">repo</a>{{/if}}{{#each .tags}}<i>{{.}}</i>{{/each}}</article>{{/each}}',
   '{{#each projects.more}}<article id="{{.id}}">{{.name}}{{#if .repoUrl}}<a href="{{.repoUrl}}">repo</a>{{/if}}</article>{{/each}}',
-  '{{#each certs.earned}}<p>{{.name}}</p>{{/each}}{{#each certs.learning}}<p>{{.name}} {{.detail}}</p>{{/each}}',
+  '{{#each certs.earned}}<p>{{.name}}{{#if .detail}} [{{.detail}}]{{/if}}{{#if .date}} ({{.date}}){{/if}}</p>{{/each}}{{#each certs.learning}}<p>{{.name}} {{.detail}}</p>{{/each}}',
   '{{#each ctf}}<p>{{.team}}</p>{{/each}}',
   '<ul>{{#each list}}<li>{{.}}</li>{{/each}}</ul>',
+  '{{#each $cv}}<a href="{{.href}}">{{.label}}</a>{{/each}}',
   '</html>',
 ].join('\n');
 
@@ -45,7 +46,7 @@ function fixture(edit = () => {}) {
       project({ id: 'lab', name: 'lab', repoUrl: null, version: null, releaseDate: null, status: 'in-progress', featured: false, order: 2 }),
     ],
     certifications: {
-      earned: [{ id: 'sal1', name: 'SAL1', issuer: 'TryHackMe', date: '2026-12-08', score: null, url: null, visible: true }],
+      earned: [{ id: 'sal1', name: 'SAL1', issuer: 'TryHackMe', detail: null, date: '2026-12-08', score: null, url: null, visible: true }],
       learning: [{ id: 'cdsa', name: 'SOC Analyst path', issuer: 'HTB Academy', detail: loc('toward CDSA'), date: null, score: null, url: null, visible: true }],
     },
     ctf: [{
@@ -146,6 +147,17 @@ describe('data schema', () => {
     buildFails(fixture((i) => { i.projects[0].tags.push('home-soc-lab'); }), /forbidden name "home-soc-lab"/);
   });
 
+  test('earned item: month date and localized detail render, a bad month fails', () => {
+    const root = fixture((i) => {
+      i.certifications.earned.push({ id: 'soc1', name: 'SOC Level 1', issuer: 'TryHackMe', detail: loc('Learning path completed'), date: '2026-12', score: null, url: null, visible: true });
+    });
+    const [en, ru] = renderAll(root);
+    assert.match(en.html, /<p>SOC Level 1 \[Learning path completed\] \(2026-12\)<\/p>/);
+    assert.match(ru.html, /\[TODO\(phase4\): Learning path completed\]/);
+    buildFails(fixture((i) => { i.certifications.earned[0].date = '2026-13'; }), /"date" must be null, YYYY-MM-DD or YYYY-MM/);
+    buildFails(fixture((i) => { i.certifications.earned[0].detail = 'not localized'; }), /"detail" must be null or have non-empty en, ru and uz/);
+  });
+
   test('learning item with a percentage fails', () => {
     buildFails(fixture((i) => { i.certifications.learning[0].detail.en = '40% done'; }), /no percentages/);
   });
@@ -168,6 +180,16 @@ describe('rendering', () => {
     const html = renderAll(fixture())[0].html;
     const lab = html.slice(html.indexOf('<article id="lab">'));
     assert.ok(!lab.slice(0, lab.indexOf('</article>')).includes('<a '));
+  });
+
+  test('CV links: only existing files, own language first', () => {
+    const root = fixture();
+    mkdirSync(join(root, 'site', 'cv'), { recursive: true });
+    for (const c of ['EN', 'UZ']) writeFileSync(join(root, 'site', 'cv', `Yakubov_Otabek_SOC_Analyst_L1_${c}.pdf`), '%PDF-1.4');
+    const [en, ru, uz] = renderAll(root).map((p) => [...p.html.matchAll(/<a href="([^"]+\.pdf)">(\w+)<\/a>/g)].map((m) => `${m[2]} ${m[1]}`));
+    assert.deepEqual(en, ['EN cv/Yakubov_Otabek_SOC_Analyst_L1_EN.pdf', 'UZ cv/Yakubov_Otabek_SOC_Analyst_L1_UZ.pdf']);
+    assert.deepEqual(ru, ['EN ../cv/Yakubov_Otabek_SOC_Analyst_L1_EN.pdf', 'UZ ../cv/Yakubov_Otabek_SOC_Analyst_L1_UZ.pdf']);
+    assert.deepEqual(uz, ['UZ ../cv/Yakubov_Otabek_SOC_Analyst_L1_UZ.pdf', 'EN ../cv/Yakubov_Otabek_SOC_Analyst_L1_EN.pdf']);
   });
 
   test('each language gets its own strings', () => {

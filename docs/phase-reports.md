@@ -168,3 +168,74 @@ Buttons are opaque (7.24), and the header (72 % opaque) stays ≥ 6.72 for muted
 4. Still open from Phase 2 (for Phase 4): SAL1 985/1000 source, SEC1 date and link, "2759 tests" and "1987 tests / 98.10 %" sources, soc-log-analyzer date 2026-11-16.
 
 **Manual steps for the owner:** review `git status`, commit and push `redesign` (commands in the session's final report), then try the smoke on https://redesign--cs-portfoliosite.netlify.app on your PC (mouse) and phone (no smoke expected).
+
+## Phase 4: English copy polish, CV files, link check, owner answers (2026-12-19, branch `redesign`)
+
+**Start of session:** branch `redesign`. `git status` showed only the new `site/cv/` folder (3 PDFs added by the owner). `/graphify .` run as an incremental update: 223 nodes, 347 edges, 25 communities. Only the 2 changed code files were re-extracted. The 11 changed docs and PDFs were not re-extracted (no semantic pass this session), so they stay queued for the next graphify run.
+
+**Step 0: owner answers (all Phase 2/3 open questions resolved)**
+| Question | Answer applied |
+|---|---|
+| Smoke colour / fade | Keep #3B8CFF and `dyeDissipation` 1.4 (CLAUDE.md §6) |
+| SAL1 985/1000 | Stays off the site |
+| Earned block | 1. SAL1 (2026-12-08, certificate link) · 2. TryHackMe SOC Level 1, learning path completed, 2026-12, no link · 3. TryHackMe Cyber Security 101, learning path completed, no date, no link. Never "SEC1"/"certified" (steps for later: docs/ADDING-CONTENT.md §6) |
+| Currently learning | HTB SOC Analyst path (toward CDSA); Google Cybersecurity Professional Certificate "5 courses completed"; TryHackMe AI Security path (toward AI1) |
+| CTF | Team ONE/\SHOT (Ustudy IT Academy); "The team solved 25+ challenges; I solved 10+ myself, mainly steganography, artifact and forensics work, and file analysis." The 8-challenges line is gone everywhere |
+| Test counts, 98.10 % | Stay off the site |
+| soc-log-analyzer 2026-11-16 | Confirmed |
+| PageSpeed Insights | Deferred to Phase 8 (PLAN.md Phase 8) |
+Marked resolved in docs/FACTS-CHECK.md ("Owner answers" table). 0 `TODO(owner)` left in data/, locales/en.json or the docs.
+
+**Owner answer not applied literally:** "SOC Level 1 — learning path completed (100%)" is shown as "Learning path completed" without "(100%)", because CLAUDE.md §6 forbids percentages. Say if you want the percentage shown anyway.
+
+**Changed**
+- `scripts/build.mjs`: earned certificates get an optional localized `detail` and may use a month date (`YYYY-MM`); `$cv` items carry the language name. `scripts/build.test.mjs`: +2 tests (month date/detail, CV order with missing files) → 25 tests.
+- `data/certifications.json`, `data/ctf.json`, `data/projects.json` (notes resolved; "write-ups" spelling).
+- `src/template.html`: CV buttons in their own row, labelled "CV · EN · PDF" with `download`, own language first; accessible name adds "— Download CV, <language>". Earned rows show the detail line.
+- `locales/en.json`: copy polish + `hero.cvLabel`. `ru.json` / `uz.json`: same keys, `TODO(phase4)` placeholders mirror the new English.
+- `site/assets/css/main.css`: CV row styles; smaller top padding on `#contact` (the empty band after Languages shrank from about 192 px to about 96 px at 1440 px).
+- Generated `site/index.html`, `site/ru/index.html`, `site/uz/index.html`.
+- Docs: CLAUDE.md §6/§7, docs/FACTS-CHECK.md, docs/ADDING-CONTENT.md (§3, §4, new §6 SEC1, new §7 CV files), README.md (`$cv` fields), PLAN.md Phase 8 (PageSpeed, `/ru/` `/uz/` re-check), new docs/COPY-CHANGES.md and docs/LINKS.md.
+
+**CV files (`site/cv/`)**
+| File | Privacy | Shown |
+|---|---|---|
+| `Yakubov_Otabek_SOC_Analyst_L1_EN.pdf` (2 pages) | pass | yes |
+| `Yakubov_Otabek_SOC_Analyst_L1_RU.pdf` (2 pages) | pass | yes |
+| `Yakubov_Otabek_SOC_Analyst_L1_UZ.pdf` (2 pages) | pass | yes |
+Checked with pypdf installed in the session scratchpad (nothing added to the repo). Metadata: Title "OTABEK YAKUBOV" (RU: "ОТАБЕК ЯКУБОВ"), Creator "Chromium", Producer "Skia/PDF m158", creation dates only. No Author, Subject or Keywords, no XMP, no embedded files, no local paths or usernames. Only email: yakubov99it@gmail.com. No phone number, no home address (city "Tashkent, Uzbekistan" only). Links inside: mailto, LinkedIn, GitHub (profile, ai-security-assistant, web-security-lab), yakubov.codes, Credly.
+
+**CV vs site (report only, the PDFs were not changed)**
+- All three CVs show the SAL1 score 985/1000 (pass mark 750, first attempt); the site does not (no public source).
+- **All three CVs list "TryHackMe Cyber Security 101 (SEC1) Oct 2026", and the soft-skills line says "SEC1, SAL1 and 4 Google courses". You said the SEC1 exam is not taken yet, so the CVs claim more than the site.** Worth fixing in the CVs.
+- CTF: the CVs say "Solved 25+ challenges" as your own result; the site says the team solved 25+ and you solved 10+. The CVs also mention CyberHack CTF (not on the site).
+- Google: "4 of 8 courses" (older number; the site says 5 completed). Fine.
+- The CVs describe the home SOC lab in detail (6 VMs, Kali Linux, Windows 10, Windows Server 2022, AD setup). The site never shows lab hosts or versions; your own document may.
+- ai-security-assistant "tested on 120 alerts" is not in docs/FACTS-CHECK.md and not on the site.
+- Extra CV-only items (fine): Nmap, DNS/HTTP/SMB/SSH, phishing/IOC/threat intel, LetsDefend, Blue Team Labs Online, HackNow.uz, bug bounty platforms, "ready for shift work".
+
+**Link check:** docs/LINKS.md. 19 unique external links, the same on all three pages. 16 OK. LinkedIn 999 (blocked for bots; a real browser hits the sign-in wall): verify manually. TryHackMe serves a bot checkpoint to curl, but the profile was verified in a real browser. `yakubov.codes/ru/` and `/uz/` (canonical/hreflang) return 404 until the Phase 8 launch, as expected. GitHub: all 7 repos public, latest releases unchanged (ai-security-assistant v1.1.0 is still the newest), soc-home-lab still private. 7 anchors and 13 relative links resolve on every page.
+
+**Checks**
+| Check | Result |
+|---|---|
+| `node --test scripts/` | 25/25 pass |
+| `node scripts/build.mjs --check` | pass. TODO(phase4): EN 0, RU 134, UZ 134 (was 125: 9 new placeholders for the new texts). TODO(owner): 0 rendered, 0 in data notes |
+| No horizontal scroll, 375 / 768 / 1440 px, `/` `/ru/` `/uz/` | pass (scrollWidth = clientWidth on all 9) |
+| CV buttons, order and `download` | EN: EN, RU, UZ · RU: RU, EN, UZ · UZ: UZ, EN, RU. All have `download`; all 3 files are served as `application/pdf` |
+| Console errors / CSP violations (local server sending `site/_headers`) | 0 / 0 |
+| Smoke on desktop (1440 px, mouse) | works: WebGL canvas starts on the first move (2138×1350), faint blue trail, no errors |
+| Forbidden-name grep on `site/` | NONE FOUND |
+| Secret scan (token pattern, TELEGRAM/chatId, key/secret/password assignments) | CLEAN |
+| `grep -n "SEC1" site/index.html` | 0 hits (0 on all pages) |
+| `grep -rn "8 challenges" site/` | 0 hits |
+| `985`, `2759`, `1987`, `98.10` in generated HTML | 0 hits |
+| Inline style/script/handlers in generated HTML | none |
+
+**Open questions for the owner**
+1. Show "(100%)" for SOC Level 1? Right now it is left out because of the no-percentages rule.
+2. Fix the CVs: remove "(SEC1)" and "SEC1" until the exam is passed, and decide whether "Solved 25+ challenges" should say "the team solved 25+, I solved 10+".
+3. Your TryHackMe profile shows "No path certificates yet". If TryHackMe lets you generate path certificates for SOC Level 1 and Cyber Security 101, they can get a public link.
+4. Open LinkedIn yourself and confirm the profile URL works (bots are blocked).
+
+**Manual steps for the owner:** review `git status`, commit and push `redesign` (commands in the session's final report), then check the branch URL.
